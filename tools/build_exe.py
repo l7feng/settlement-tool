@@ -13,24 +13,17 @@ WebView2 互操作 dll 带上，再用 desktop_app.py 当入口（pywebview 黑�
         settlement-tool.exe   +  _internal/
 """
 import datetime
-import hashlib
 import os
 import shutil
 import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# 构建单一真源（S3-3.3）：页面与 assets 只从仓库取。工作副本（Tools\Html\settlement-tool）
-# 若存在就作为对照，两边不一致直接中止——宁可不出包，也不出一份不知道是哪天页面的包。
+# 构建单一真源（S3-3.3）：页面与 assets 只从仓库取。旧网页工作副本
+# （D:\Ai-Files\Tools\Html\settlement-tool）已于 2026-12-15 删除，不再做两边比对。
 WEB_ROOT = os.environ.get('SETTLEMENT_WEB_ROOT', ROOT)
-WORK_COPY = os.environ.get('SETTLEMENT_WORK_COPY', r'D:\Ai-Files\Tools\Html\settlement-tool')
 PY = os.environ.get('SETTLEMENT_PY', r'D:\Ai-Files\Tools\BuildEnv\Scripts\python.exe')
 EXE_ROOT = r'D:\Ai-Files\Tools\Exe'
-
-
-def _digest(path):
-    with open(path, 'rb') as handle:
-        return hashlib.sha256(handle.read()).hexdigest()
 
 
 def check_sources():
@@ -40,13 +33,6 @@ def check_sources():
         return '找不到页面文件: %s' % repo_html
     if os.path.normcase(WEB_ROOT) != os.path.normcase(ROOT) and not os.path.isfile(os.path.join(WEB_ROOT, 'VERSION')):
         return 'SETTLEMENT_WEB_ROOT 指向的不是完整真源（缺 VERSION）: %s' % WEB_ROOT
-    copy_html = os.path.join(WORK_COPY, 'settlement-workbench.html')
-    if os.path.normcase(WEB_ROOT) != os.path.normcase(WORK_COPY) and os.path.isfile(copy_html):
-        if _digest(copy_html) != _digest(repo_html):
-            newer = '工作副本较新' if os.path.getmtime(copy_html) > os.path.getmtime(repo_html) else '仓库较新'
-            return ('仓库页面与工作副本不一致（%s）：\n  仓库  %s\n  副本  %s\n'
-                    '先同步两边（把仓库页面复制到工作副本，或反过来确认后覆盖），再打包。'
-                    % (newer, repo_html, copy_html))
     version_py = os.path.join(WEB_ROOT, 'tools', 'sync_version.py')
     if os.path.isfile(version_py):
         code = subprocess.run([PY, version_py, '--check'], cwd=WEB_ROOT, capture_output=True, text=True)

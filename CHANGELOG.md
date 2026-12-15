@@ -4,6 +4,10 @@
 
 | 日期 | 提交 | 说明 |
 | --- | --- | --- |
+| 2026-12-15 | 未提交 | **删除旧网页工作副本链路**：`D:/Ai-Files/Tools/Html/settlement-tool/`（32 文件 / 2,649,550 B，2026-11-17 旧网页版）整体删除，删前逐文件比对确认仓库是超集、无独有文件；`tools/build_exe.py` 去掉 `WORK_COPY` 常量、`check_sources()` 的两边哈希比对与不再使用的 `_digest()`；`src/desktop_app.py` 的 `resource_dir()` 开发态默认值由旧副本改为仓库根；README 四处旧路径表述同步 |
+esource_dir() 开发态默认值由旧副本改为仓库根；README 四处旧路径表述同步 |
+| 2026-12-15 | 未提交 | **v2.9.2 数据根迁到 D:\Apps**：`desktop_app.DEFAULT_DATA_DIR` 改为 `D:\Apps\settlementtool\data`（`SETTLEMENT_DATA_ROOT` 仍可覆盖，运行时校验仍按 realpath 比较）；数据由 `D:\settlementtool` 整体迁至 `D:\Apps\settlementtool`，351 文件 / 76,686,958 B，复制后逐文件 SHA256 全等，旧目录备份到 `D:\My-Temporary\_migrate_backupsettlementtool-20261215-191703` 后删除；旧 `%LOCALAPPDATA%/SettlementTool` 一次性接管逻辑保留；`VERSION` 2.9.1 → **2.9.2**，重打包 `settlement-tool-v2.9.2` |
+| 2026-12-15 | 未提交 | **v2.9.1 运行数据统一**：`desktop_app.data_dir()` 默认路径由 `%LOCALAPPDATA%/SettlementTool` 改为 `D:/Apps/settlementtool/data`（`SETTLEMENT_DATA_ROOT` 仍可覆盖）；新增 `_adopt_legacy_data()`，首次启动在新目录尚无账本时一次性复制旧目录账本/快照/WebView 配置（只复制不删除）；真实数据 326 文件 77,933,462 B 已复制并逐文件 SHA256 校验一致。`VERSION` / `assets/version.js` 2.9.0 → **2.9.1**，重打包到 `D:/Ai-Files/Tools/Exe/05-Settlement Tool（制作结算台）/settlement-tool-v2.9.1/`；README、Inno 模板数据路径说明同步 |
 | 2026-11-17 | s4(发版) | **v2.9.0 出包**：`VERSION` / `assets/version.js` 2.8.4 → **2.9.0**（`sync_version.py --check` 通过），工作副本 `D:\Ai-Files\Tools\Html\settlement-tool` 同步为仓库页面（`check_sources()` 因此放行）。`build_exe.py` 在 `--noupx` 下重打包，产物 `D:\Ai-Files\Tools\Exe\05-Settlement Tool（制作结算台）\settlement-tool-v2.9.0\`（exe 4.9 MB + `_internal`），落地校验 5 项必要文件齐全、`_internal\VERSION`=2.9.0、`assets\query-core.js` 在包内。**冒烟**（临时数据目录、不碰现役账本）：进程启动 → 写 `logs/app.log`「版本 2.9.0，数据目录 …」→ 起本地服务 → 检测到已有实例并按 4.7 切前台后退出，说明 v2.9 的握手与单实例逻辑在打包环境下生效。旧包未动：`settlement-tool-2.8.3` 仍在原位。 |
 | 2026-11-17 | s4(4.1) | **纯逻辑再外移（日期归属 / 筛选 / 金额汇总）**：新建 `assets/query-core.js`（`window.SettlementQuery`），承载 `periodKey` / `periodLabel` / `periodRange` / `matchesEpisodeFilter` / `filterList` / `summarize` / `hasAnyFilter` / `FILTER_IDS`；页面只剩薄封装，周期口径由调用方显式传 `state.cycle`，不再从全局偷读。金额汇总与版本合并两块此前已在 `assets/billing-core.js` / `version-timeline.js`，至此四块都有独立模块与单测。新增 `tests/query-core.mjs`（16 套 → 17 套）覆盖半月归属、区间筛选、计价条数、汇总金额；`tests/period-range.mjs` 改从模块读 `periodRange`，不再正则抠页面源码。**指标如实记录**：页面行数 3698（S1 前基线）→ 3784（本轮 −28 行），「内联 JS 行数下降 ≥25%」未达成——S1–S4 新增的界面与测试用例把行数涨回去了，4.1 的价值落在「口径有单一真源 + 可单测」，不落在行数 |
 | 2026-11-17 | s4(4.12) | **无障碍三件**：①弹窗焦点闭环——`openModal()` 记住触发元素并把焦点送进弹窗，`closeModal()` 把焦点还回去；`modalMask` 上做 Tab / Shift+Tab 圈禁，焦点不会跑到背景页。②表头 `aria-sort` 跟随排序：按集数时 `#` 列表头 `ascending`、按时间时日期列 `descending`，其余列 `none`（`ariaSortFor()` 统一给两处记录表）。③全局快捷键：`F2` 打开登记入口、`Ctrl/Cmd+F` 聚焦并选中搜索框、`Esc` 关闭当前弹窗。新增 4 条 UI 用例（F2/Esc+回焦、Ctrl+F、aria-sort、Tab 圈禁），整轮 93 → **97/97** |
@@ -55,6 +59,8 @@
 | 2026-11-14 | logic3 | 不计价原因收敛为单一谓词：`billing-core` 新增 `exclusionReason` / `EXCLUSION_REASONS`，`isBillable` 复用同一判断；明细“计价”列 tooltip 显示具体原因（修改 / 手动排除 / 标记不计价 / Demo旧版 / 旧版本 / 成片替换） |
 | 2026-11-14 | test | 回归基线：`node tests/settlement-regression.mjs` = **58/93**；35 项失败均为用例与当前界面漂移（按钮文案、`openTopLayout` 已移除、玻璃材质断言过时、缺 FinalMix 夹具），非本轮业务改动；`tests/test_workspace_file.py` 11/11、`tests/test_desktop_reuse.py` 6/6 |
 | --- | --- | --- |
+| 2026-12-15 | 未提交 | **删除旧网页工作副本链路**：D:/Ai-Files/Tools/Html/settlement-tool/（32 文件 / 2,649,550 B，2026-11-17 旧网页版）整体删除，删前逐文件比对确认仓库是超集、无独有文件；	ools/build_exe.py 去掉 WORK_COPY 常量、check_sources() 的两边哈希比对与不再使用的 _digest()；src/desktop_app.py 的 
+esource_dir() 开发态默认值由旧副本改为仓库根；README 四处旧路径表述同步 |
 | 2026-10-05 | `e21418b` | chore: 路径改口对齐 D:/Ai-Files 新结构（项目39复盘） |
 | 2026-09-30 | `4b2b984` | ui: 七主题玻璃参量 + data-style 玻璃轴（默认 glass 保守档）+ glass-tuner 去桥版 + paper 对齐 7F 默认主题；复盘修复：bootTheme 不再吞显式空主题（晨曦青）、8 处弹窗圆角 token 化、打包解释器路径更新；移除过时临时文档 |
 | 2026-09-28 | `633c0cc` | 修复像素探针漏判：只统计客户区 + 最主色占比双条件 |

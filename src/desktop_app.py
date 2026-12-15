@@ -31,6 +31,7 @@ import secrets
 from workspace_store import WorkspaceStore, RevisionConflict
 import http.server
 import os
+import shutil
 import socketserver
 import socket
 import subprocess
@@ -58,8 +59,9 @@ MAX_TOP_RATIO = 0.97
 
 
 def resource_dir():
-    """html / assets / VERSION 所在目录：打包后为 sys._MEIPASS，开发时为脚本目录。"""
-    return getattr(sys, '_MEIPASS', os.environ.get('SETTLEMENT_WEB_ROOT', r'D:\Ai-Files\Tools\Html\settlement-tool'))
+    """html / assets / VERSION 所在目录：打包后为 sys._MEIPASS，开发时为仓库根（本文件在 src/ 下一层）。"""
+    default_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    return getattr(sys, '_MEIPASS', os.environ.get('SETTLEMENT_WEB_ROOT', default_root))
 
 
 def read_version():
@@ -74,15 +76,59 @@ def read_version():
 VERSION = read_version()
 
 
+DEFAULT_DATA_DIR = r'D:\Apps\settlementtool\data'
+
+
+def _legacy_data_dir():
+    base = os.environ.get('LOCALAPPDATA') or os.path.expanduser('~')
+    return os.path.join(base, 'SettlementTool')
+
+
+def _adopt_legacy_data(target):
+    """首次启动一次性接管旧 %LOCALAPPDATA%/SettlementTool（只复制、不删除）。
+
+    仅当新目录还没有 workspace.json、旧目录有账本时执行；逐项复制，单项失败不影响其余项。
+    """
+    legacy = _legacy_data_dir()
+    try:
+        if os.path.normcase(os.path.realpath(legacy)) == os.path.normcase(os.path.realpath(target)):
+            return False
+        if os.path.exists(os.path.join(target, 'workspace.json')):
+            return False
+        if not os.path.isfile(os.path.join(legacy, 'workspace.json')):
+            return False
+        os.makedirs(target, exist_ok=True)
+        for name in sorted(os.listdir(legacy)):
+            if name == 'workspace.lock':
+                continue
+            src = os.path.join(legacy, name)
+            dst = os.path.join(target, name)
+            try:
+                if os.path.isdir(src):
+                    if not os.path.exists(dst):
+                        shutil.copytree(src, dst, ignore=shutil.ignore_patterns('LOCK', 'lockfile', '*.tmp'))
+                elif not os.path.exists(dst):
+                    shutil.copy2(src, dst)
+            except OSError:
+                continue
+        return os.path.exists(os.path.join(target, 'workspace.json'))
+    except OSError:
+        return False
+
+
 def data_dir():
-    """用户数据目录（浏览器 profile / 导出默认位置），与 exe 本体分离，升级不丢数据。"""
+    """用户数据目录（账本 / 日志 / 浏览器 profile / 导出默认位置），与 exe 本体分离，升级不丢数据。
+
+    v2.9.2（2026-12-15）：默认 D:\\Apps\\settlementtool\\data（SETTLEMENT_DATA_ROOT 可覆盖）；
+    旧目录 %LOCALAPPDATA%\\SettlementTool 里的账本在首次启动时自动接管（只复制）。
+    """
     override = os.environ.get('SETTLEMENT_DATA_ROOT')
     if override:
         os.makedirs(override, exist_ok=True)
         return override
-    base = os.environ.get('LOCALAPPDATA') or os.path.expanduser('~')
-    d = os.path.join(base, 'SettlementTool')
+    d = DEFAULT_DATA_DIR
     os.makedirs(d, exist_ok=True)
+    _adopt_legacy_data(d)
     return d
 
 

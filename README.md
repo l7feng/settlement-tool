@@ -1,6 +1,10 @@
 # 制作结算台 · settlement-tool
 
-> 当前发行版：2.9.0，入口 `D:/Ai-Files/Tools/Exe/05-Settlement Tool（制作结算台）/settlement-tool-v2.9.0/settlement-tool.exe`。以下 v2.8.2 及更早段落为历史记录；仓库路径已按 2026-12-06 仓库治理修正为 `D:/Ai-Files/Repos/settlement-tool`。
+> 当前发行版：2.9.1，入口 `D:/Ai-Files/Tools/Exe/05-Settlement Tool（制作结算台）/settlement-tool-v2.9.1/settlement-tool.exe`。以下 v2.9.0 及更早段落为历史记录；仓库路径已按 2026-12-06 仓库治理修正为 `D:/Ai-Files/Repos/settlement-tool`。
+
+## v2.9.1 运行数据统一到 D:/Apps/settlementtool/data（2026-12-15）
+
+运行数据（账本 `workspace.json`、`workspace.previous.json`、`snapshots/`、`backup/`、`upgrade/`、`logs/`、WebView 配置）从 `%LOCALAPPDATA%/SettlementTool/` 统一迁到 `D:/Apps/settlementtool/data/`，不再放系统盘用户目录；`SETTLEMENT_DATA_ROOT` 仍可覆盖。首次启动若新目录还没有账本而旧目录有，会自动一次性复制接管旧数据（只复制、不删除）。桌面版、Edge --app 回退与日志都使用同一数据目录。
 
 ## v2.8.2 多账本备份与冗余清理（2026-11-11）
 
@@ -150,12 +154,12 @@
 - 同集Master总混、DX/FX/MX分轨及多版本进入重复信息审核窗口，显示来源路径、时长、版本，可改选一个文件或排除整组；默认建议总混优先，同类选最新版本。
 - 设置中的“跳过重复审核”和窗口中的“跳过审核，使用默认建议”都进入最终导入预览，仍需确认导入；已有记录默认跳过，可明确替换或另存，支持撤销。
 - 真实FinalMix的333个文件名路径扫描归39集、39组Master候选，无未识别集号；此结果只验证命名/路径，未对真实音频时长或真实桌面交互作验收。88/88隔离Edge浏览器回归及内联脚本语法通过，真实账目未改。
-- Web真源为D:/Ai-Files/Tools/Html/settlement-tool/settlement-workbench.html；桌面包为D:/Ai-Files/Tools/Exe/05-制作结算台/settlement-tool-v2.5.1，旧v2.5.0保留。关闭旧窗口后打开新版。
+- Web 真源为本仓库根 `settlement-workbench.html`（旧网页工作副本已于 2026-12-15 删除）；桌面包为D:/Ai-Files/Tools/Exe/05-制作结算台/settlement-tool-v2.5.1，旧v2.5.0保留。关闭旧窗口后打开新版。
 
 
 ## 当前版本与进度
 
-2026-10-12：v2.5.0。当前Web开发真源为`D:/Ai-Files/Tools/Html/settlement-tool/settlement-workbench.html`，依赖同目录assets；Python桌面入口为`src/desktop_app.py`，构建入口为`tools/build_exe.py`，知识库04号HTML为同步副本，打包后HTML位于桌面包`_internal/`中，修改源码不会自动更新已生成的旧exe包。唯一开发进度入口为 [项目Documentation](D:/1-个人知识库_Vault/4-项目-P/53-制作结算台/Documentation.md)。
+2026-10-12：v2.5.0（历史记录，路径已过时）。当时的 Web 开发真源是 `D:/Ai-Files/Tools/Html/settlement-tool/`，该目录已于 2026-12-15 删除，现真源为本仓库根；Python桌面入口为`src/desktop_app.py`，构建入口为`tools/build_exe.py`，知识库04号HTML为同步副本，打包后HTML位于桌面包`_internal/`中，修改源码不会自动更新已生成的旧exe包。唯一开发进度入口为 [项目Documentation](D:/1-个人知识库_Vault/4-项目-P/53-制作结算台/Documentation.md)。
 
 - 批量纠正：日期、时长、等级、作品类型、计价方式、工作类型、计价状态、排除原因、待核对状态。未填写字段保持原值，支持明确清空原因；先预览，修改任何字段后必须重新预览，可撤销。单条编辑也增加作品类型与计价方式。
 - Demo：主界面“只看Demo”清除其他条件后显示所有Demo；普通类型下拉仍联合其他筛选。结算核对增加作品类型与类型列，默认全部记录；文本搜索匹配项目、标签和类型。导入默认继承当前项目类型，切换已有项目同步类型、等级与计价方式。
@@ -233,10 +237,10 @@
 | 用法 | 怎么跑 | 适合 |
 |---|---|---|
 | 桌面版（推荐） | `settlement-tool.exe`，或开发态 `python src/desktop_app.py` | 日常登记、离线使用 |
-| 网页版 | 双击 `D:/Ai-Files/Tools/Html/settlement-tool/settlement-workbench.html`（assets完整随行） | 临时在别的机器上用、拷走就跑 |
+| 网页版 | 直接打开仓库根 `settlement-workbench.html`（`assets/` 完整随行）；不再维护独立的网页工作副本 | 临时在别的机器上用、拷走就跑 |
 
 数据存浏览器 localStorage：网页版跟浏览器走，桌面版固定在
-`%LOCALAPPDATA%\SettlementTool\`（升级 exe 不丢）。
+`D:/Apps/settlementtool/data/`（升级 exe 不丢；旧 `%LOCALAPPDATA%/SettlementTool/` 首次启动自动接管）。
 
 ### 桌面版窗口壳（两级回退）
 
@@ -283,7 +287,7 @@ settlement-tool/
 └── VERSION
 ```
 
-Web源及assets位于`D:/Ai-Files/Tools/Html/settlement-tool`；`SETTLEMENT_WEB_ROOT`可以覆盖外部位置。旧版归档已按人类指定移入回收站，缓存属于生成内容，不改名为源码目录。独立克隆Python仓库不再携带Web源，需同时同步外部Web目录或配置覆盖路径。
+打包真源为本仓库（`settlement-workbench.html` 与 `assets/`）；`SETTLEMENT_WEB_ROOT` 可以覆盖外部位置。旧网页工作副本 `D:/Ai-Files/Tools/Html/settlement-tool` 已于 2026-12-15 连同全部旧网页版文件删除，构建脚本的真源比对一并去掉。旧版归档已按人类指定移入回收站，缓存属于生成内容，不改名为源码目录。
 
 
 ## 打包
