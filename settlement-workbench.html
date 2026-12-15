@@ -874,36 +874,88 @@
     };
   }
 
+  const IMPORT_MEDIA_EXT = /\.(wav|mp3|m4a|aac|flac|mp4|mov|aif|aiff|ogg)$/i;
+  function isImportMediaName(name) { return IMPORT_MEDIA_EXT.test(String(name || '')); }
+  function mediaFileList(files) { return Array.from(files || []).filter(file => isImportMediaName(file.name)); }
+  function withRelPath(file, relPath) {
+    try { Object.defineProperty(file, '__relPath', { value: relPath, configurable: true }); } catch (_) {}
+    return file;
+  }
+  function relPathOf(file) { return file.webkitRelativePath || file.__relPath || file.name; }
+  function readDirectoryEntries(reader) {
+    return new Promise((resolve, reject) => {
+      const all = [];
+      const read = () => reader.readEntries(batch => {
+        if (!batch.length) { resolve(all); return; }
+        all.push(...batch);
+        read();
+      }, reject);
+      read();
+    });
+  }
+  async function collectEntryFiles(entry, out) {
+    if (!entry) return;
+    if (entry.isFile) {
+      const file = await new Promise((resolve, reject) => entry.file(resolve, reject));
+      const rel = String(entry.fullPath || '').replace(/^\/+/, '') || file.name;
+      if (isImportMediaName(file.name)) out.push(withRelPath(file, rel));
+    } else if (entry.isDirectory) {
+      const children = await readDirectoryEntries(entry.createReader());
+      for (const child of children) await collectEntryFiles(child, out);
+    }
+  }
+  async function filesFromDataTransfer(dt) {
+    const items = dt && dt.items ? Array.from(dt.items) : [];
+    const entries = items.map(item => (typeof item.webkitGetAsEntry === 'function' ? item.webkitGetAsEntry() : null)).filter(Boolean);
+    if (entries.length) {
+      const out = [];
+      for (const entry of entries) { try { await collectEntryFiles(entry, out); } catch (_) {} }
+      if (out.length) return out;
+    }
+    return mediaFileList(dt && dt.files ? dt.files : []);
+  }
+
   function openImport() {
-    const modal = openModal('导入记录', '<div class="hintbox">选择 WAV / MP4 等音频或视频文件，自动识别项目与集号；确认前每一条都可以改。时长按文件元数据读取，不覆盖已有同集记录。</div>' +
-      '<div style="display:flex;gap:8px;align-items:center"><button class="btn" id="pickAudio">选择文件</button><span id="pickInfo" style="font-size:12px;color:#8f99a4">未选择文件</span></div>' +
+    const modal = openModal('导入记录', '<div class="hintbox">选择或拖入 WAV / MP4 等音频、视频文件或整个文件夹，自动识别项目与集号；确认前每一条都可以改。时长按文件元数据读取，不覆盖已有同集记录。</div>' +
+      '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn" id="pickAudio">选择文件</button><button class="btn" id="pickFolder">选择文件夹</button><span id="pickInfo" style="font-size:12px;color:#8f99a4">未选择文件</span></div>' +
       '<div id="importList" style="display:grid;gap:6px;max-height:44vh;overflow:auto"></div>',
       '<button class="btn" data-close>取消</button><button class="btn primary" id="doImport" disabled>确认导入</button>');
     const picked = [];
-    const input = document.createElement('input');
-    input.type = 'file';
-    input.multiple = true;
-    input.accept = 'audio/*,video/*,.wav,.mp3,.m4a,.aac,.flac,.mp4,.mov';
-    modal.querySelector('#pickAudio').onclick = () => input.click();
-    input.hidden = true;
-    modal.appendChild(input);
-    input.onchange = async () => {
+    const accept = 'audio/*,video/*,.wav,.mp3,.m4a,.aac,.flac,.mp4,.mov,.aif,.aiff,.ogg';
+    const makeInput = attrs => {
+      const el = document.createElement('input');
+      el.type = 'file'; el.multiple = true; el.accept = accept; el.hidden = true;
+      Object.keys(attrs || {}).forEach(k => el.setAttribute(k, attrs[k]));
+      modal.appendChild(el);
+      return el;
+    };
+    const input = makeInput({});
+    const folderInput = makeInput({ webkitdirectory: '' });
+    const loadPicked = async fileList => {
       picked.length = 0;
       const list = modal.querySelector('#importList');
       list.innerHTML = '<div style="font-size:12px;color:#8f99a4">正在读取文件…</div>';
-      for (const file of Array.from(input.files || [])) {
+      const files = mediaFileList(fileList);
+      if (!files.length) { renderImportRows(modal, picked); toast('没有可导入的音频或视频文件'); return; }
+      for (const file of files) {
         const duration = await probeDuration(file);
         picked.push(guessRow(file, duration));
       }
       renderImportRows(modal, picked);
     };
+    modal.querySelector('#pickAudio').onclick = () => input.click();
+    modal.querySelector('#pickFolder').onclick = () => folderInput.click();
+    input.onchange = () => loadPicked(input.files);
+    folderInput.onchange = () => loadPicked(folderInput.files);
     modal.querySelector('#doImport').onclick = () => confirmImport(modal, picked);
   }
 
   async function importFiles(files) {
+    const media = mediaFileList(files);
+    if (!media.length) { toast('没有可导入的音频或视频文件'); return; }
     const rows = [];
-    for (const file of Array.from(files)) rows.push(guessRow(file, await probeDuration(file)));
-    const modal = openModal('导入记录 · 待确认', '<div id="importList" style="display:grid;gap:6px;max-height:52vh;overflow:auto"></div>',
+    for (const file of media) rows.push(guessRow(file, await probeDuration(file)));
+    const modal = openModal('导入记录 · 待确认', '<div id="pickInfo" style="font-size:12px;color:#8f99a4;margin-bottom:6px">未选择文件</div><div id="importList" style="display:grid;gap:6px;max-height:52vh;overflow:auto"></div>',
       '<button class="btn" data-close>取消</button><button class="btn primary" id="doImport">确认导入</button>');
     renderImportRows(modal, rows);
     modal.querySelector('#doImport').onclick = () => confirmImport(modal, rows);
@@ -930,7 +982,7 @@
   }
 
   function guessRow(file, seconds) {
-    const path = file.webkitRelativePath || file.name;
+    const path = relPathOf(file);
     const name = file.name;
     const projects = state.business.projects;
     const hit = projects.map(pr => {
@@ -958,12 +1010,13 @@
 
   function renderImportRows(modal, rows) {
     const info = modal.querySelector('#pickInfo');
-    info.textContent = rows.length ? ('已选 ' + rows.length + ' 个文件') : '未选择文件';
+    if (info) info.textContent = rows.length ? ('已选 ' + rows.length + ' 个文件') : '未选择文件';
     const list = modal.querySelector('#importList');
+    modal.querySelector('#doImport').disabled = rows.length === 0;
     if (!rows.length) { list.innerHTML = ''; return; }
     const projects = state.business.projects;
     list.innerHTML = rows.map((row, i) => '<div style="display:grid;grid-template-columns:minmax(120px,1.4fr) minmax(120px,1fr) 64px 108px 86px 64px;gap:6px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:6px 8px">' +
-      '<div style="font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="' + escAttr(row.file.webkitRelativePath || row.file.name) + '">' + esc(row.file.name) + '</div>' +
+      '<div style="font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="' + escAttr(relPathOf(row.file)) + '">' + esc(row.file.name) + '</div>' +
       '<select data-i="' + i + '" data-k="projectIndex" style="height:28px"><option value="-1">选择项目…</option>' + projects.map((pr, pi) => '<option value="' + pi + '" ' + (pi === row.projectIndex ? 'selected' : '') + '>' + esc(pr.name) + '</option>').join('') + '</select>' +
       '<input data-i="' + i + '" data-k="ep" value="' + escAttr(row.ep) + '" placeholder="集号" style="height:28px;width:100%;min-width:0;text-align:center">' +
       '<input data-i="' + i + '" data-k="date" type="date" value="' + escAttr(row.date) + '" style="height:28px;width:100%">' +
@@ -1000,7 +1053,7 @@
           mode: project.mode || row.workMode || '按时长',
           type: row.type,
           sourceFile: row.file.name,
-          sourcePath: row.file.webkitRelativePath || row.file.name,
+          sourcePath: relPathOf(row.file),
           recordId: 'record-next-' + Math.random().toString(16).slice(2) + Date.now().toString(16),
           importedAt: new Date().toISOString()
         };
@@ -1263,11 +1316,18 @@
     $('#fTo').addEventListener('change', e => { state.filters.to = e.target.value; refresh(); });
     $('#moreBtn').onclick = () => { state.moreOpen = !state.moreOpen; syncFilterControls(); };
     const drop = document.querySelector('.drop');
-    ['dragenter', 'dragover'].forEach(evt => drop.addEventListener(evt, e => { e.preventDefault(); drop.style.borderColor = 'rgba(76,141,255,.6)'; }));
-    ['dragleave', 'drop'].forEach(evt => drop.addEventListener(evt, e => { e.preventDefault(); drop.style.borderColor = ''; }));
-    drop.addEventListener('drop', e => {
-      const files = e.dataTransfer && e.dataTransfer.files;
-      if (files && files.length) importFiles(files);
+    const hasFiles = e => !!(e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files'));
+    window.addEventListener('dragenter', e => { if (!hasFiles(e)) return; e.preventDefault(); drop.style.borderColor = 'rgba(76,141,255,.6)'; });
+    window.addEventListener('dragover', e => { if (hasFiles(e)) e.preventDefault(); });
+    window.addEventListener('dragleave', e => { if (!e.relatedTarget) drop.style.borderColor = ''; });
+    window.addEventListener('drop', async e => {
+      if (!hasFiles(e)) return;
+      e.preventDefault();
+      drop.style.borderColor = '';
+      closeModal();
+      const files = await filesFromDataTransfer(e.dataTransfer);
+      if (files.length) importFiles(files);
+      else toast('没有可导入的音频或视频文件（支持 WAV / MP3 / M4A / FLAC / MP4 等）');
     });
     $('#clearFilters').onclick = clearFilters;
   }

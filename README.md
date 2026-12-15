@@ -1,6 +1,6 @@
 # 制作结算台 · settlement-tool
 
-> 当前发行版：2.9.1，入口 `D:/Ai-Files/Tools/Exe/05-Settlement Tool（制作结算台）/settlement-tool-v2.9.1/settlement-tool.exe`。以下 v2.9.0 及更早段落为历史记录；仓库路径已按 2026-12-06 仓库治理修正为 `D:/Ai-Files/Repos/settlement-tool`。
+> 当前发行版：2.9.3，入口 `D:/Apps/settlementtool/app/settlement-tool.exe`（双机现役包）。以下 v2.9.2 及更早段落为历史记录；仓库路径已按 2026-12-06 仓库治理修正为 `D:/Ai-Files/Repos/settlement-tool`。
 
 ## v2.9.1 运行数据统一到 D:/Apps/settlementtool/data（2026-12-15）
 
