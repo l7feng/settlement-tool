@@ -7,6 +7,8 @@
 <script src="assets/desktop-workspace.js"></script>
 <script src="assets/version.js"></script>
 <script src="assets/billing-core.js"></script>
+<script src="assets/revision-parse.js"></script>
+<script src="assets/query-core.js"></script>
 <style>
   :root{
     --bg:#0f1115; --panel:rgba(255,255,255,.045); --line:rgba(255,255,255,.10);
@@ -65,9 +67,10 @@
   .kpi .v .u{font-size:12px;font-weight:500;color:var(--sub);margin-left:5px}
   .kpi .foot{font-size:10.5px;color:#7f8a97;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .eye{width:22px;height:22px;border-radius:7px;border:1px solid var(--line);display:grid;place-items:center;color:#9aa3af;font-size:11px;background:rgba(255,255,255,.05);padding:0;flex:0 0 auto}
-  .drop{height:36px;flex:0 0 36px;border:1px dashed rgba(255,255,255,.20);border-radius:11px;display:flex;align-items:center;gap:10px;padding:0 12px;background:rgba(255,255,255,.028)}
-  .drop .hint{font-size:12.5px;color:#8f99a4;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .drop .btn{height:26px;font-size:12px}
+  .drop-veil{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:rgba(15,17,21,.72);backdrop-filter:blur(2px);pointer-events:none}
+  .drop-veil.on{display:grid}
+  .drop-veil .box{border:2px dashed rgba(76,141,255,.65);border-radius:18px;padding:24px 36px;text-align:center;font-size:15px;font-weight:600;color:#dbe7ff;background:rgba(76,141,255,.10);line-height:1.8}
+  .drop-veil .box span{display:block;font-size:12px;font-weight:400;color:#9fb6de}
   .cal{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:7px 11px 9px;flex:0 0 auto}
   .cal .head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
   .cal .head .t{font-size:13px;font-weight:650;white-space:nowrap}
@@ -212,16 +215,26 @@
   body.light .modal .mh,body.light .modal .mf{background:#fff}
   body.light .btn{background:#fff}
   body.light .tag{color:#53606f}
+  /* 下一阶段接入（待开发）标记：橙色醒目 */
+  .nav .it.pending{color:#ffb86b}
+  .nav .it.pending i{background:#ffb86b}
+  .nav .it.pending:hover{background:rgba(255,159,92,.12)}
+  .nav .it.pending.on{background:rgba(255,159,92,.16);color:#ffd9a8}
+  .todo{display:inline-block;font-size:10px;font-weight:700;line-height:1.6;color:#1a1206;background:#ffb86b;border-radius:999px;padding:0 6px;letter-spacing:.3px;white-space:nowrap;flex:0 0 auto}
+  .btn.pending{color:#ffb86b;border-color:rgba(255,159,92,.70);background:rgba(255,159,92,.12)}
+  .ledger.pending{border-color:rgba(255,159,92,.70)}
+  .ledger.pending .menu{color:#ffb86b}
+  .hintbox.warn{color:#ffd9a8;border:1px solid rgba(255,159,92,.60);background:rgba(255,159,92,.12)}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="brand"><span class="mark">SETTLEMENT<br>TOOLS</span><span class="cn">制作结算台</span></div>
-  <button class="ledger" id="ledgerBtn" title="重命名 / 切换工作台">
-    <span class="dot"></span><span class="name" id="ledgerName">工作台1</span><span class="menu">▾ 重命名 / 切换</span>
+  <button class="ledger pending" id="ledgerBtn" title="重命名 / 切换工作台（下一阶段接入，待开发）">
+    <span class="dot"></span><span class="name" id="ledgerName">工作台1</span><span class="menu">▾ 重命名 / 切换 <span class="todo">待开发</span></span>
   </button>
   <button class="btn ghost" data-act="prices">改价</button>
-  <button class="btn ghost" data-act="import">导入记录</button>
+  <button class="btn ghost" data-act="import" title="导入记录（也可把文件或文件夹拖到窗口任意位置）">导入记录</button>
   <button class="btn ghost" data-act="theme">主题</button>
   <select class="select" id="cycleSelect" title="结算周期">
     <option value="natural">自然月（1号-月末）</option>
@@ -239,14 +252,14 @@
     <div class="grp">日常</div>
     <button class="it on" data-nav="records"><i></i><span class="k">记录登记</span><span class="n" id="navRecordCount">0</span></button>
     <button class="it" data-nav="prices"><i></i><span class="k">项目与价格</span></button>
-    <button class="it" data-nav="audit"><i></i><span class="k">结算核对</span></button>
+    <button class="it pending" data-nav="audit" title="下一阶段接入（待开发）"><i></i><span class="k">结算核对</span><span class="todo">待开发</span></button>
     <div class="grp">核对</div>
-    <button class="it" data-nav="finalcut"><i></i><span class="k">成片校准</span></button>
-    <button class="it" data-nav="sources"><i></i><span class="k">校准来源</span></button>
+    <button class="it pending" data-nav="finalcut" title="下一阶段接入（待开发）"><i></i><span class="k">成片校准</span><span class="todo">待开发</span></button>
+    <button class="it pending" data-nav="sources" title="下一阶段接入（待开发）"><i></i><span class="k">校准来源</span><span class="todo">待开发</span></button>
     <button class="it" data-nav="bulk"><i></i><span class="k">批量编辑</span></button>
     <div class="grp">维护</div>
     <button class="it" data-nav="backup"><i></i><span class="k">备份与恢复</span><span class="n" id="backupTag">周备</span></button>
-    <button class="it" data-nav="dupes"><i></i><span class="k">检查重复入库</span><span class="n">清零</span></button>
+    <button class="it pending" data-nav="dupes" title="下一阶段接入（待开发）"><i></i><span class="k">检查重复入库</span><span class="todo">待开发</span></button>
   </nav>
 
   <section class="main">
@@ -255,12 +268,6 @@
       <div class="kpi"><div class="l">工作记录数</div><div class="v"><span id="kpiCount">0</span><span class="u">条</span></div><div class="foot" id="kpiCountFoot">计价 0 条 · 不计价 0 条</div></div>
       <div class="kpi"><div class="l">工作时长</div><div class="v"><span id="kpiMin">0.0</span><span class="u">分钟</span></div><div class="foot">按秒汇总后一次折算 · 与导出口径一致</div></div>
       <div class="kpi"><div class="l"><span id="kpiFeeLabel">月结算</span><button class="eye" id="feeEye" title="显示 / 隐藏金额">◉</button></div><div class="v" id="kpiFee">¥0.00</div><div class="foot" id="kpiFeeFoot">全部结算期累计 ¥0.00</div></div>
-    </div>
-
-    <div class="drop">
-      <span class="hint" id="dropHint">拖入 WAV / MP4 / 文件夹，或 JSON 备份 —— 识别后预览，点「确认导入」落库</span>
-      <button class="btn" data-act="pick">选择文件</button>
-      <button class="btn ghost" data-act="paste">粘贴路径</button>
     </div>
 
     <div class="cal">
@@ -287,7 +294,7 @@
   </section>
 
   <aside class="side">
-    <div class="hd"><span class="t">筛选与详情</span><div class="spacer"></div><button class="btn ghost" data-act="float" title="侧栏浮动（下一阶段）">浮动</button></div>
+    <div class="hd"><span class="t">筛选与详情</span><div class="spacer"></div><button class="btn ghost pending" data-act="float" title="侧栏浮动（下一阶段接入，待开发）">浮动 <span class="todo">待开发</span></button></div>
     <div class="field"><label>搜索</label><input id="q" type="search" placeholder="集号 / 项目 / 文件名…" autocomplete="off"></div>
     <div class="field"><label>项目</label>
       <div class="combo" id="projCombo">
@@ -323,6 +330,7 @@
 </footer>
 
 <div id="modalRoot"></div>
+<div class="drop-veil" id="dropVeil"><div class="box">松开即可导入<span>支持 WAV / MP3 / M4A / FLAC / MP4 等文件或整个文件夹</span></div></div>
 <script>
 (function () {
   'use strict';
@@ -331,6 +339,7 @@
   const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const store = window.workspaceStorage || localStorage;
   const BILL = window.SettlementBilling;
+  const QUERY = window.SettlementQuery;
   const UI_KEY = 'settlement-next-ui-v1';
   const UNDO_KEY = 'settlement-next-undo-v1';
   const state = {
@@ -343,6 +352,7 @@
     collapsed: new Set(),
     moreOpen: false,
     undo: null,
+    undoStack: [],
     revision: null,
     path: '',
   };
@@ -372,14 +382,25 @@
   }
 
   function snapshot() { return JSON.stringify(state.business); }
-  function pushUndo(raw) {
-    state.undo = raw;
-    try { localStorage.setItem(UNDO_KEY, raw); } catch (_) {}
+  const UNDO_LIMIT = 20;
+  function syncUndoState() {
+    state.undo = state.undoStack.length ? state.undoStack[state.undoStack.length - 1] : null;
+    try {
+      if (state.undoStack.length) localStorage.setItem(UNDO_KEY, JSON.stringify(state.undoStack));
+      else localStorage.removeItem(UNDO_KEY);
+    } catch (_) {}
     renderStatus();
+  }
+  function pushUndo(raw) {
+    if (!Array.isArray(state.undoStack)) state.undoStack = [];
+    state.undoStack.push(raw);
+    while (state.undoStack.length > UNDO_LIMIT) state.undoStack.shift();
+    syncUndoState();
   }
   function commit(mutator, label) {
     const before = snapshot();
     mutator();
+    ensurePeriods();
     if (!writeStore('settlement_v1', snapshot())) return false;
     pushUndo(before);
     refresh();
@@ -387,20 +408,32 @@
     return true;
   }
   function undoLast() {
-    if (!state.undo) return;
-    const before = state.undo;
+    if (!state.undoStack.length) return;
+    const before = state.undoStack.pop();
     if (!writeStore('settlement_v1', before)) return;
     state.business = JSON.parse(before);
-    state.undo = null;
-    try { localStorage.removeItem(UNDO_KEY); } catch (_) {}
+    syncUndoState();
     state.selected.clear();
     refresh();
-    toast('已撤销上一步');
+    toast('已撤销上一步' + (state.undoStack.length ? '（还可撤销 ' + state.undoStack.length + ' 步）' : ''));
+  }
+
+  // 本地日期 YYYY-MM-DD（不用 toISOString，避免 UTC 把凌晨 00:00–08:00 记成前一天）
+  function localDate(ms) {
+    const d = new Date(ms || Date.now());
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  // 文件名里的 (集后 4 位日期码, V 序号)，用于同集新旧版本比较
+  function nameVersionInfo(name) {
+    const s = String(name || '');
+    const mc = s.match(/集\s*(\d{4})/);
+    const mv = s.match(/[VvＶ]\s*[)）]?\s*0*(\d+)/);
+    return [mc ? Number(mc[1]) : 0, mv ? Number(mv[1]) : 0];
   }
 
   function recordOf(project, key, rec) {
     const record = Object.assign({}, rec);
-    record.episodeNo = /^\d+$/.test(key) ? key : (String(rec.episodeNo || '').match(/\d+/) || [null])[0];
+    record.episodeNo = /^\d+$/.test(key) ? key : (String(key).match(/^\d+/) || String(rec.episodeNo || '').match(/\d+/) || [null])[0];
     record.type = rec.type || project.type || '正式';
     record.mode = rec.mode || project.mode || '按时长';
     record.label = key;
@@ -425,16 +458,28 @@
     return rows;
   }
 
+  // 结算期：记录首次落账时写入 period 后冻结，之后改口径设置不改写历史。
+  function ensurePeriods() {
+    (state.business.projects || []).forEach(project => {
+      const episodes = project.episodes || {};
+      Object.keys(episodes).forEach(key => {
+        const rec = episodes[key];
+        if (!rec || typeof rec !== 'object' || !rec.date) return;
+        rec.period = rec.period || QUERY.periodKey(rec.date);
+      });
+    });
+  }
+
+  // 版本号展示走 SettlementRevision 单一实现，与导入识别 / 归并 / 时间线同口径。
+  function recordVersionLabel(r,p){const demo=(r.type||p.type)==='Demo'&&r.demoRevision;let n=demo?Number(r.demoRevision.version):Number(r.version);if(!Number.isFinite(n)||n<=0)n=SettlementRevision.versionOf(r.versionLabel||r.sourceFile||r.sourcePath||'');return n>0?'V'+String(n).padStart(2,'0'):'';}
+
   function labelOf(row) {
     const key = row.key;
-    if (key.indexOf('demo:') === 0) return {text:'Demo', version:'Demo'};
+    const version = recordVersionLabel(row.record, row.project);
+    if (key.indexOf('demo:') === 0) return {text:'Demo', version};
     const num = (key.match(/\d+/) || [])[0];
-    if (num) {
-      let version = row.record.version || row.record.versionLabel || '';
-      if (!version && key.indexOf('@') >= 0) version = 'V' + (row.record.ver || 1);
-      return {text:'EP' + num.padStart(2,'0'), version: version};
-    }
-    return {text:key, version: ''};
+    if (num) return {text:'EP' + num.padStart(2,'0'), version};
+    return {text:key, version};
   }
 
   function filtered(records) {
@@ -502,7 +547,8 @@
     chips.push(chip('计价 ' + billingLabel(), 'billing'));
     if (state.filters.date) chips.push(chip('日期 ' + state.filters.date.slice(5), 'date'));
     const html = chips.join('') + '<button class="clr" id="clearAll">清除全部</button><div class="spacer"></div>' +
-      '<span class="scope">工作明细 · <b>' + sum.eps + ' 条</b> · <b>' + sum.min + ' 分</b> · <b>' + masked(money(sum.fee)) + '</b></span>';
+      '<span class="scope">工作明细 · <b>' + sum.eps + ' 条</b> · <b>' + sum.min + ' 分</b> · <b>' + masked(money(sum.fee)) + '</b>' +
+      (sum.pending ? ' · <b style="color:#ffb86b" title="这些记录所在项目未定级，金额按 ¥0 计">⚠ 待定级 ' + sum.pending + ' 条（¥0）</b>' : '') + '</span>';
     const box = $('#chips');
     box.innerHTML = html;
     $$('#chips .x').forEach(btn => btn.onclick = () => {
@@ -525,7 +571,7 @@
   function renderKpis(list, allMonthFiltered) {
     const sum = summarize(list);
     $('#kpiCount').textContent = sum.eps;
-    $('#kpiCountFoot').textContent = '计价 ' + sum.billed + ' 条 · 不计价 ' + sum.excluded + ' 条';
+    $('#kpiCountFoot').textContent = '计价 ' + sum.billed + ' 条 · 不计价 ' + sum.excluded + ' 条' + (sum.pending ? ' · 待定级 ' + sum.pending + ' 条' : '');
     $('#kpiMin').textContent = sum.min.toFixed(1);
     $('#kpiFeeLabel').textContent = monthLabel() + ' · 月结算';
     $('#kpiFee').textContent = masked(money(sum.fee));
@@ -790,14 +836,14 @@
         field('工作日期（留空不改）', '<input type="date" data-f="date">') +
         field('工作类型', '<select data-f="workType"><option value="">不改</option><option>混音</option><option>重混</option><option>修改</option></select>') +
         field('计价方式', '<select data-f="mode"><option value="">不改</option><option>按时长</option><option>按集</option></select>') +
-        field('计价', '<label class="check"><input type="checkbox" data-f="excluded"> 全部手动排除</label>') +
-      '</div><div class="hintbox">只改填写的字段；批量改动一次性落账，可撤销。</div>',
+        field('计价', '<select data-f="excluded"><option value="">不改</option><option value="1">全部排除（不计价）</option><option value="0">全部取消排除（恢复计价）</option></select>') +
+      '</div><div class="hintbox">只改填写的字段；批量改动一次性落账，可撤销（最多 20 步）。</div>',
       '<button class="btn" data-close>取消</button><button class="btn primary" data-save>应用</button>');
     modal.querySelector('[data-save]').onclick = () => {
       const date = modal.querySelector('[data-f="date"]').value;
       const work = modal.querySelector('[data-f="workType"]').value;
       const mode = modal.querySelector('[data-f="mode"]').value;
-      const excluded = modal.querySelector('[data-f="excluded"]').checked;
+      const excluded = modal.querySelector('[data-f="excluded"]').value;
       commit(() => {
         state.selected.forEach(id => {
           const [name, key] = id.split('\u0001');
@@ -807,7 +853,8 @@
           if (date) rec.date = date;
           if (work) rec.workType = work;
           if (mode) rec.mode = mode;
-          if (excluded) rec.excluded = true;
+          if (excluded === '1') rec.excluded = true;
+          else if (excluded === '0') rec.excluded = false;
         });
       }, '已批量更新 ' + state.selected.size + ' 条');
       closeModal();
@@ -826,15 +873,18 @@
     }).join('');
     const modal = openModal('项目与价格',
       '<div style="font-size:12px;color:#8f99a4">默认单价（A–D）。修改只影响之后新产生的记录；已有记录保留原单价快照。</div>' + rows +
-      '<div style="font-size:12px;color:#8f99a4;margin-top:6px">项目默认等级 / 计价方式</div>' +
-      '<div id="projList">' + state.business.projects.map((p, i) =>
-        '<div style="display:grid;grid-template-columns:1fr 64px 104px;gap:8px;align-items:center;margin-top:5px">' +
+      '<div style="font-size:12px;color:#8f99a4;margin-top:6px">项目默认等级 / 计价方式（「未定级」按 ¥0 计，不猜等级）</div>' +
+      '<div id="projList">' + state.business.projects.map((p, i) => {
+        const curGrade = p.grade || '';
+        const curMode = p.mode || '按时长';
+        return '<div style="display:grid;grid-template-columns:1fr 78px 104px;gap:8px;align-items:center;margin-top:5px">' +
           '<div style="font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="' + escAttr(p.name) + '">' + esc(p.name) + '</div>' +
-          '<select data-proj="' + i + '" data-field="grade" style="height:28px;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text)">' +
-            ['A','B','C','D'].map(g => '<option ' + (p.grade === g ? 'selected' : '') + '>' + g + '</option>').join('') + '</select>' +
+          '<select data-proj="' + i + '" data-field="grade" style="height:28px;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:' + (curGrade ? 'var(--text)' : '#ffb86b') + '">' +
+            ['','A','B','C','D'].map(g => '<option value="' + g + '" ' + (curGrade === g ? 'selected' : '') + (g ? '' : ' style="color:#ffb86b"') + '>' + (g || '未定级') + '</option>').join('') + '</select>' +
           '<select data-proj="' + i + '" data-field="mode" style="height:28px;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text)">' +
-            ['按时长','按集'].map(m => '<option ' + (p.mode === m ? 'selected' : '') + '>' + m + '</option>').join('') + '</select>' +
-        '</div>').join('') + '</div>',
+            ['按时长','按集'].map(m => '<option value="' + m + '" ' + (curMode === m ? 'selected' : '') + '>' + m + '</option>').join('') + '</select>' +
+        '</div>';
+      }).join('') + '</div>',
       '<button class="btn" data-close>取消</button><button class="btn primary" data-save>保存</button>');
     modal.querySelector('[data-save]').onclick = () => {
       const next = JSON.parse(JSON.stringify(prices));
@@ -843,11 +893,15 @@
         if (!next[g]) next[g] = {};
         if (Number.isFinite(v) && v >= 0) next[g][kind] = v;
       });
-      $$('[data-proj]', modal).forEach(sel => {
-        const p = state.business.projects[Number(sel.dataset.proj)];
-        if (p) p[sel.dataset.field] = sel.value;
-      });
-      commit(() => { state.business.prices = next; }, '价格已更新');
+      const projChanges = $$('[data-proj]', modal).map(sel => [Number(sel.dataset.proj), sel.dataset.field, sel.value]);
+      // 项目等级/计价方式与价格一起在 commit 里改：快照拍到改前状态，可一步撤销
+      commit(() => {
+        state.business.prices = next;
+        projChanges.forEach(([i, field, value]) => {
+          const p = state.business.projects[i];
+          if (p) p[field] = value;
+        });
+      }, '价格已更新');
       closeModal();
     };
   }
@@ -866,12 +920,29 @@
       const text = await file.text();
       try {
         const data = JSON.parse(text);
-        if (!Array.isArray(data.projects)) throw new Error('不是有效的账本 JSON');
+        validateBackup(data);
         if (!confirm('用备份整份替换当前账本？共 ' + data.projects.length + ' 个项目。')) return;
         commit(() => { state.business = data; }, '账本已从备份恢复');
         closeModal();
       } catch (error) { toast('恢复失败：' + error.message); }
     };
+  }
+  // 恢复前结构校验：不只看 projects 是不是数组，避免坏文件整份覆盖账本
+  function validateBackup(data) {
+    if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('不是有效的账本 JSON');
+    if (!Array.isArray(data.projects)) throw new Error('缺少 projects 数组');
+    if (data.schemaVersion != null && typeof data.schemaVersion !== 'number') throw new Error('schemaVersion 不是数字');
+    if (data.prices != null && (typeof data.prices !== 'object' || Array.isArray(data.prices))) throw new Error('prices 结构不对');
+    if (data.projects.length > 1000) throw new Error('项目数量异常（' + data.projects.length + '）');
+    data.projects.forEach((p, i) => {
+      if (!p || typeof p !== 'object' || Array.isArray(p) || typeof p.name !== 'string' || !p.name.trim()) throw new Error('第 ' + (i + 1) + ' 个项目缺少 name');
+      if (p.episodes != null && (typeof p.episodes !== 'object' || Array.isArray(p.episodes))) throw new Error('项目「' + p.name + '」的 episodes 不是对象');
+      Object.keys(p.episodes || {}).forEach(k => {
+        const r = p.episodes[k];
+        if (!r || typeof r !== 'object' || Array.isArray(r)) throw new Error('项目「' + p.name + '」集 ' + k + ' 的记录不是对象');
+      });
+    });
+    return data;
   }
 
   const IMPORT_MEDIA_EXT = /\.(wav|mp3|m4a|aac|flac|mp4|mov|aif|aiff|ogg)$/i;
@@ -941,6 +1012,7 @@
         const duration = await probeDuration(file);
         picked.push(guessRow(file, duration));
       }
+      fillBatchProject(picked);
       renderImportRows(modal, picked);
     };
     modal.querySelector('#pickAudio').onclick = () => input.click();
@@ -955,6 +1027,7 @@
     if (!media.length) { toast('没有可导入的音频或视频文件'); return; }
     const rows = [];
     for (const file of media) rows.push(guessRow(file, await probeDuration(file)));
+    fillBatchProject(rows);
     const modal = openModal('导入记录 · 待确认', '<div id="pickInfo" style="font-size:12px;color:#8f99a4;margin-bottom:6px">未选择文件</div><div id="importList" style="display:grid;gap:6px;max-height:52vh;overflow:auto"></div>',
       '<button class="btn" data-close>取消</button><button class="btn primary" id="doImport">确认导入</button>');
     renderImportRows(modal, rows);
@@ -981,30 +1054,121 @@
     return [Math.floor(total / 3600), Math.floor(total % 3600 / 60), total % 60].map(n => String(n).padStart(2, '0')).join(':');
   }
 
+  // 项目识别：文件名前缀 / 所在文件夹归一化后与账本已有项目名、别名比对；
+  // 识别到名字但账本没有时，下拉里给「＋新建」并默认选中，确认导入时按名建项目。
+  const GENERIC_PROJECT_NAME = /^(?:[0-9]+[-_ ]*)?(?:demo|finalmix|out|output|交付文件|交付|归档|音频|成品|master|wav|mp4|共享文件夹|audio|video|project|revision)$/i;
+  const NOT_PROJECT_NAME = /^(?:第\s*)?\d+\s*集$|^EP\s*\d+$|^\d+$|^[vV]\d+$/i;
+  function projectKeyOf(value) {
+    return String(value == null ? '' : value)
+      .normalize('NFKC')
+      .replace(/\.(wav|mp3|m4a|aac|flac|mp4|mov|aif|aiff|ogg)$/i, '')
+      .replace(/(?:第\s*[0-9一二三四五六七八九十百]+\s*[季部]|season\s*\d+|s\d{1,2})/gi, '')
+      .replace(/(?:精品剧|精品|自动化|自动剧|demo|试听|样片)/gi, '')
+      .replace(/[《》〈〉「」『』“”‘’"'`]/g, '')
+      .replace(/[\s\u3000\-_.·、,，。:：;；!！?？/\\|+&@#()（）\[\]【】]/g, '')
+      .toLowerCase();
+  }
+  // 展示用的项目名：保留原文，只去掉扩展名、末尾制作类别标记和首尾分隔符。
+  function cleanProjectName(raw) {
+    return String(raw == null ? '' : raw)
+      .replace(/\.(wav|mp3|m4a|aac|flac|mp4|mov|aif|aiff|ogg)$/i, '')
+      .replace(/(?:精品剧|精品|自动化|自动剧)$/g, '')
+      .replace(/^[\s\-_.·、,，:：;；]+|[\s\-_.·、,，:：;；]+$/g, '')
+      .trim();
+  }
+  function usableProjectName(raw) {
+    const name = cleanProjectName(raw);
+    if (!name || NOT_PROJECT_NAME.test(name) || GENERIC_PROJECT_NAME.test(name)) return '';
+    return projectKeyOf(name).length >= 2 ? name : '';
+  }
+  function projectCandidatesOf(path) {
+    const parts = String(path || '').replace(/\\/g, '/').split('/').filter(Boolean);
+    const base = (parts.pop() || '').replace(/\.[^.]+$/, '');
+    const prefix = base.split(/(?:第\s*\d+\s*集|\d+\s*集|\bEP\s*\d+|demo|试听|样片|20\d{6})/i)[0];
+    const out = [];
+    if (prefix && prefix !== base) out.push({raw: prefix, source: 'file'});
+    for (let i = parts.length - 1; i >= 0; i -= 1) out.push({raw: parts[i], source: 'folder'});
+    out.push({raw: base, source: 'base'});
+    const seen = new Set();
+    return out.map(item => ({raw: item.raw, source: item.source, key: projectKeyOf(item.raw)})).filter(item => {
+      if (!item.key || seen.has(item.key)) return false;
+      seen.add(item.key);
+      return true;
+    });
+  }
+  function matchProjectIndex(path, projects) {
+    const cands = projectCandidatesOf(path);
+    if (!cands.length) return -1;
+    let best = {index: -1, score: 0}, tie = false;
+    projects.forEach((pr, index) => {
+      const keys = [pr.name].concat(Array.isArray(pr.aliases) ? pr.aliases : []);
+      keys.forEach(raw => {
+        const key = projectKeyOf(raw);
+        if (key.length < 2) return;
+        cands.forEach((cand, ci) => {
+          const text = cand.key;
+          let score = 0;
+          if (text === key) score = 1000 + key.length * 4 - ci;
+          else if (text.indexOf(key) >= 0) score = 700 + key.length * 2 - (text.length - key.length) - ci;
+          else if (key.indexOf(text) >= 0) score = 500 + text.length * 2 - (key.length - text.length) - ci;
+          if (!score) return;
+          if (score > best.score) { best = {index, score}; tie = false; }
+          else if (score === best.score && index !== best.index) tie = true;
+        });
+      });
+    });
+    return tie ? -1 : best.index;
+  }
+  // 账本里没有的项目：用文件名前缀或所在文件夹作为建议名，文件名整段不当作项目名。
+  function suggestProjectName(path) {
+    const cands = projectCandidatesOf(path);
+    for (const source of ['file', 'folder']) {
+      const hit = cands.find(item => item.source === source && usableProjectName(item.raw));
+      if (hit) return cleanProjectName(hit.raw);
+    }
+    return '';
+  }
+  // 同一批文件共用项目名：整批只识别出一个已有项目时，未单独识别的行直接沿用它。
+  function fillBatchProject(rows) {
+    const votes = new Set(rows.filter(row => row.projectIndex >= 0).map(row => row.projectIndex));
+    if (votes.size !== 1) return;
+    const index = votes.values().next().value;
+    rows.forEach(row => { if (row.projectIndex < 0 && !row.useNew) row.projectIndex = index; });
+  }
+  // 新建项目按名去重：同批同名只建一个，再次导入同名直接复用。
+  function ensureProject(name) {
+    const hit = state.business.projects.find(p => p.name === name || (Array.isArray(p.aliases) && p.aliases.includes(name)));
+    if (hit) return hit;
+    const project = {name, aliases: [], grade: '', type: '正式', mode: '按时长', episodes: {}};
+    state.business.projects.push(project);
+    return project;
+  }
+
   function guessRow(file, seconds) {
     const path = relPathOf(file);
     const name = file.name;
     const projects = state.business.projects;
-    const hit = projects.map(pr => {
-      const keys = [pr.name].concat(Array.isArray(pr.aliases) ? pr.aliases : []).filter(Boolean);
-      const match = keys.find(k => path.indexOf(k) >= 0);
-      return match ? {project: pr, score: match.length} : null;
-    }).filter(Boolean).sort((a, b) => b.score - a.score)[0];
+    const projectIndex = matchProjectIndex(path, projects);
+    const project = projectIndex >= 0 ? projects[projectIndex] : null;
+    const newProject = projectIndex < 0 ? suggestProjectName(path) : '';
     let ep = '';
-    const patterns = [/EP[\s_-]*(\d+)/i, /(\d+)\s*集/, /第\s*(\d+)\s*[集话]/, /^\D*(\d{1,4})\D/];
+    // 只认明确的集号写法：EP12 / 12集 / 第12集；不再用兜底正则把日期码(1211)或版本号(1204)当集号
+    const patterns = [/EP[\s_-]*(\d+)/i, /(\d+)\s*集/, /第\s*(\d+)\s*[集话]/];
     for (const re of patterns) { const m = name.match(re); if (m) { ep = String(Number(m[1])); break; } }
     const isDemo = /demo/i.test(name);
     const isRevise = /修改|revise/i.test(name);
     return {
       file,
-      projectIndex: hit ? projects.indexOf(hit.project) : -1,
+      projectIndex,
+      newProject,
+      useNew: !!newProject,
       ep,
-      date: new Date(file.lastModified || Date.now()).toISOString().slice(0, 10),
+      date: localDate(file.lastModified || Date.now()),
       duration: secText(seconds),
       seconds,
       type: isDemo ? 'Demo' : '正式',
       workType: isRevise ? '修改' : '混音',
-      workMode: hit ? (hit.project.mode || '按时长') : '按时长'
+      workMode: project ? (project.mode || '按时长') : '按时长'
     };
   }
 
@@ -1015,9 +1179,15 @@
     modal.querySelector('#doImport').disabled = rows.length === 0;
     if (!rows.length) { list.innerHTML = ''; return; }
     const projects = state.business.projects;
+    const projectOptions = row => {
+      const useNew = !!row.useNew && !!row.newProject;
+      return '<option value="-1" ' + (!useNew && row.projectIndex < 0 ? 'selected' : '') + '>选择项目…</option>' +
+        projects.map((pr, pi) => '<option value="' + pi + '" ' + (!useNew && pi === row.projectIndex ? 'selected' : '') + '>' + esc(pr.name) + '</option>').join('') +
+        (row.newProject ? '<option value="new" ' + (useNew ? 'selected' : '') + '>＋新建「' + esc(row.newProject) + '」</option>' : '');
+    };
     list.innerHTML = rows.map((row, i) => '<div style="display:grid;grid-template-columns:minmax(120px,1.4fr) minmax(120px,1fr) 64px 108px 86px 64px;gap:6px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:6px 8px">' +
       '<div style="font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="' + escAttr(relPathOf(row.file)) + '">' + esc(row.file.name) + '</div>' +
-      '<select data-i="' + i + '" data-k="projectIndex" style="height:28px"><option value="-1">选择项目…</option>' + projects.map((pr, pi) => '<option value="' + pi + '" ' + (pi === row.projectIndex ? 'selected' : '') + '>' + esc(pr.name) + '</option>').join('') + '</select>' +
+      '<select data-i="' + i + '" data-k="projectIndex" style="height:28px">' + projectOptions(row) + '</select>' +
       '<input data-i="' + i + '" data-k="ep" value="' + escAttr(row.ep) + '" placeholder="集号" style="height:28px;width:100%;min-width:0;text-align:center">' +
       '<input data-i="' + i + '" data-k="date" type="date" value="' + escAttr(row.date) + '" style="height:28px;width:100%">' +
       '<input data-i="' + i + '" data-k="duration" value="' + escAttr(row.duration) + '" style="height:28px;width:100%;text-align:center">' +
@@ -1026,7 +1196,13 @@
     list.querySelectorAll('input,select').forEach(el => {
       el.onchange = () => {
         const row = rows[Number(el.dataset.i)];
-        row[el.dataset.k] = el.dataset.k === 'projectIndex' ? Number(el.value) : el.value;
+        if (el.dataset.k === 'projectIndex') {
+          if (el.value === 'new') { row.useNew = true; return; }
+          row.useNew = false;
+          row.projectIndex = Number(el.value);
+          return;
+        }
+        row[el.dataset.k] = el.value;
       };
     });
     modal.querySelector('#doImport').disabled = false;
@@ -1034,17 +1210,40 @@
 
   function confirmImport(modal, rows) {
     if (!rows.length) { toast('先选择文件'); return; }
-    const valid = rows.filter(r => r.projectIndex >= 0 && /^\d+$/.test(String(r.ep)));
+    const valid = rows.filter(r => (r.projectIndex >= 0 || (r.useNew && r.newProject)) && /^\d+$/.test(String(r.ep)));
     if (!valid.length) { toast('至少给一条记录选择项目并填写集号'); return; }
     if (valid.length < rows.length) {
       if (!confirm('有 ' + (rows.length - valid.length) + ' 条没填项目或集号，将跳过。继续导入 ' + valid.length + ' 条？')) return;
     }
+    // 先算好每条去向：新增 / 同集新版本替换 / 跳过（同版本、旧版本或手工记录），保证一集只留最新版一条
+    const plan = valid.map(row => {
+      const project = row.projectIndex >= 0 ? state.business.projects[row.projectIndex] : null;
+      const key = String(Number(row.ep));
+      const eps = (project && project.episodes) || {};
+      const sameKeys = Object.keys(eps).filter(k => k.split('@')[0] === key);
+      if (!sameKeys.length) return { row, key, action: 'add', sameKeys };
+      const cur = eps[key] || eps[sameKeys[0]];
+      if (!cur || !cur.sourceFile) return { row, key, action: 'skip', sameKeys, why: '同集已有手工记录' };
+      const nv = nameVersionInfo(row.file.name);
+      const ov = nameVersionInfo(cur.sourceFile);
+      const newer = nv[0] > ov[0] || (nv[0] === ov[0] && nv[1] > ov[1]);
+      return { row, key, action: newer ? 'replace' : 'skip', sameKeys, why: '已有同版本或更新版本（' + cur.sourceFile + '）' };
+    });
+    const adds = plan.filter(p => p.action === 'add');
+    const reps = plan.filter(p => p.action === 'replace');
+    const skips = plan.filter(p => p.action === 'skip');
+    if (!adds.length && !reps.length) {
+      toast('没有可导入的新版本：' + skips.length + ' 条同集记录已存在且不低于当前版本');
+      return;
+    }
+    if (skips.length && !confirm('有 ' + skips.length + ' 条同集已存在同版本或更新版本，将跳过（不重复录入）。\n本次新增 ' + adds.length + ' 条，替换旧版 ' + reps.length + ' 条。继续？')) return;
     commit(() => {
-      for (const row of valid) {
-        const project = state.business.projects[row.projectIndex];
+      plan.forEach(item => {
+        if (item.action === 'skip') return;
+        const { row, key } = item;
+        const project = row.projectIndex >= 0 ? state.business.projects[row.projectIndex] : ensureProject(row.newProject);
         project.episodes = project.episodes || {};
-        let key = String(Number(row.ep));
-        if (project.episodes[key]) key = key + '@' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+        if (item.action === 'replace') item.sameKeys.forEach(k => { delete project.episodes[k]; });
         project.episodes[key] = {
           date: row.date,
           duration: row.duration,
@@ -1057,8 +1256,8 @@
           recordId: 'record-next-' + Math.random().toString(16).slice(2) + Date.now().toString(16),
           importedAt: new Date().toISOString()
         };
-      }
-    }, '已导入 ' + valid.length + ' 条记录');
+      });
+    }, '已导入 ' + (adds.length + reps.length) + ' 条' + (reps.length ? '（替换旧版 ' + reps.length + ' 条）' : '') + (skips.length ? '，跳过 ' + skips.length + ' 条' : ''));
     closeModal();
     const month = valid[0].date.slice(0, 7);
     if (month && month !== state.month) { state.month = month; $('#monthInput').value = month; }
@@ -1073,24 +1272,31 @@
 
   function exportExcel() {
     if (!window.XLSX) { toast('Excel 组件未加载'); return; }
-    const list = filtered(rowsByMonth(allRecords()));
-    const rows = list.map(r => ({
-      '项目': r.project.name, '集号': labelOf(r).text, '版本': r.record.type || r.project.type || '正式',
-      '工作类型': r.workType, '工作日期': r.date, '时长': r.record.duration || '00:00:00',
-      '时长（分）': (r.sec / 60).toFixed(2), '等级': r.grade || '',
-      '计价': r.billable ? (r.grade ? '已计价' : '待定级') : '不计价',
-      '单价': (() => { try { const rt = BILL.rateOf(state.business.prices || {}, r.project, r.record, state.business.premiumPrices); return (r.record.mode || r.project.mode) === '按集' ? rt.per_ep : rt.per_min; } catch (_) { return ''; } })(),
-      '金额': r.fee
-    }));
+    // 导出本月全部记录（忽略当前筛选，与旧版「导出全部」口径一致；文件名也写的是整月）
+    const list = rowsByMonth(allRecords());
+    const rows = list.map(r => {
+      const period = r.record.period || QUERY.periodKey(r.date);
+      const range = QUERY.periodRange(period);
+      return {
+        '项目': r.project.name, '集号': labelOf(r).text, '版本': recordVersionLabel(r.record, r.project) || '—',
+        '类型': r.record.type || r.project.type || '正式', '工作类型': r.workType, '工作日期': r.date,
+        '期间': period, '期间起': range.start, '期间止': range.end,
+        '时长': r.record.duration || '00:00:00',
+        '时长（分）': (r.sec / 60).toFixed(2), '等级': r.grade || '',
+        '计价': r.billable ? (r.grade ? '已计价' : '待定级') : '不计价',
+        '单价': (() => { try { const rt = BILL.rateOf(state.business.prices || {}, r.project, r.record, state.business.premiumPrices); return (r.record.mode || r.project.mode) === '按集' ? rt.per_ep : rt.per_min; } catch (_) { return ''; } })(),
+        '金额': r.fee
+      };
+    });
     const sum = summarize(list);
     rows.push({'项目': '合计', '集号': sum.eps + ' 条', '时长（分）': sum.min.toFixed(1), '金额': sum.fee});
     const sheet = XLSX.utils.json_to_sheet(rows);
-    sheet['!cols'] = [{wch:26},{wch:8},{wch:8},{wch:10},{wch:12},{wch:10},{wch:10},{wch:6},{wch:10},{wch:8},{wch:10}];
+    sheet['!cols'] = [{wch:26},{wch:8},{wch:8},{wch:8},{wch:10},{wch:12},{wch:16},{wch:12},{wch:12},{wch:10},{wch:10},{wch:6},{wch:10},{wch:8},{wch:10}];
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, sheet, '工作明细');
     const name = '制作结算台-' + monthLabel() + '.xlsx';
     XLSX.writeFile(wb, name);
-    toast('已导出 ' + name + '（' + sum.eps + ' 条 / ' + money(sum.fee) + '）');
+    toast('已导出 ' + name + '（本月全部 ' + sum.eps + ' 条 / ' + money(sum.fee) + '，不含筛选）');
   }
 
   function download(blob, name) {
@@ -1105,7 +1311,7 @@
       '<div class="form">' +
         field('金额默认可见', '<label class="check"><input type="checkbox" data-set="amountVisible" ' + (state.ui.amountVisible ? 'checked' : '') + '> 关闭后表中金额显示为掩码</label>') +
         field('界面主题', '<select data-set="theme"><option value="dark" ' + (state.ui.theme === 'dark' ? 'selected' : '') + '>深色</option><option value="light" ' + (state.ui.theme === 'light' ? 'selected' : '') + '>浅色</option></select>') +
-      '</div><div class="hintbox">界面语言、缩放、侧栏宽度等设置将在下一阶段接入；当前仅保留核心项。</div>',
+      '</div><div class="hintbox warn">⚠ 界面语言、缩放、侧栏宽度等设置将在下一阶段接入（待开发）；当前仅保留核心项。</div>',
       '<button class="btn" data-close>取消</button><button class="btn primary" data-save>保存</button>');
     modal.querySelector('[data-save]').onclick = () => {
       state.ui.amountVisible = modal.querySelector('[data-set="amountVisible"]').checked;
@@ -1261,11 +1467,10 @@
       const act = btn.dataset.act;
       if (act === 'export') exportExcel();
       else if (act === 'prices') openPrices();
-      else if (act === 'import' || act === 'pick') openImport();
-      else if (act === 'paste') toast('粘贴路径导入将在下一阶段接入');
+      else if (act === 'import') openImport();
       else if (act === 'theme') { state.ui.theme = state.ui.theme === 'light' ? 'dark' : 'light'; saveUi(); applyTheme(); }
       else if (act === 'settings') openSettings();
-      else if (act === 'float') toast('侧栏浮动将在下一阶段接入');
+      else if (act === 'float') toast('⚠ 侧栏浮动尚未开发（下一阶段接入）');
     });
     $$('[data-nav]').forEach(btn => btn.onclick = () => {
       const nav = btn.dataset.nav;
@@ -1274,12 +1479,12 @@
       else if (nav === 'prices') openPrices();
       else if (nav === 'bulk') openBulk();
       else if (nav === 'backup') openBackup();
-      else if (nav === 'dupes') toast('重复入库检查将在下一阶段接入');
-      else if (nav === 'finalcut') toast('成片校准将在下一阶段接入');
-      else if (nav === 'sources') toast('校准来源将在下一阶段接入');
-      else if (nav === 'audit') toast('结算核对将在下一阶段接入');
+      else if (nav === 'dupes') toast('⚠ 重复入库检查尚未开发（下一阶段接入）');
+      else if (nav === 'finalcut') toast('⚠ 成片校准尚未开发（下一阶段接入）');
+      else if (nav === 'sources') toast('⚠ 校准来源尚未开发（下一阶段接入）');
+      else if (nav === 'audit') toast('⚠ 结算核对尚未开发（下一阶段接入）');
     });
-    $('#ledgerBtn').onclick = () => toast('工作台重命名 / 切换将在下一阶段接入');
+    $('#ledgerBtn').onclick = () => toast('⚠ 工作台重命名 / 切换尚未开发（下一阶段接入）');
   }
 
   function shiftMonth(delta) {
@@ -1315,15 +1520,26 @@
     $('#fFrom').addEventListener('change', e => { state.filters.from = e.target.value; refresh(); });
     $('#fTo').addEventListener('change', e => { state.filters.to = e.target.value; refresh(); });
     $('#moreBtn').onclick = () => { state.moreOpen = !state.moreOpen; syncFilterControls(); };
-    const drop = document.querySelector('.drop');
+    const veil = $('#dropVeil');
     const hasFiles = e => !!(e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files'));
-    window.addEventListener('dragenter', e => { if (!hasFiles(e)) return; e.preventDefault(); drop.style.borderColor = 'rgba(76,141,255,.6)'; });
+    let dragDepth = 0;
+    const showVeil = on => veil.classList.toggle('on', on);
+    window.addEventListener('dragenter', e => {
+      if (!hasFiles(e)) return;
+      e.preventDefault();
+      dragDepth += 1;
+      showVeil(true);
+    });
     window.addEventListener('dragover', e => { if (hasFiles(e)) e.preventDefault(); });
-    window.addEventListener('dragleave', e => { if (!e.relatedTarget) drop.style.borderColor = ''; });
+    window.addEventListener('dragleave', e => {
+      dragDepth = e.relatedTarget ? Math.max(0, dragDepth - 1) : 0;
+      if (!dragDepth) showVeil(false);
+    });
     window.addEventListener('drop', async e => {
       if (!hasFiles(e)) return;
       e.preventDefault();
-      drop.style.borderColor = '';
+      dragDepth = 0;
+      showVeil(false);
       closeModal();
       const files = await filesFromDataTransfer(e.dataTransfer);
       if (files.length) importFiles(files);
@@ -1360,12 +1576,21 @@
   function boot() {
     try {
       state.business = loadBusiness();
+      ensurePeriods();
       state.month = monthOf(new Date());
       $('#monthInput').value = state.month;
       applyTheme();
       bindTop();
       bindFilters();
-      try { state.undo = localStorage.getItem(UNDO_KEY); } catch (_) {}
+      try {
+        const savedUndo = localStorage.getItem(UNDO_KEY);
+        if (savedUndo) {
+          let parsedUndo = null;
+          try { parsedUndo = JSON.parse(savedUndo); } catch (_) {}
+          state.undoStack = Array.isArray(parsedUndo) ? parsedUndo.filter(x => typeof x === 'string') : [savedUndo];
+        }
+      } catch (_) {}
+      state.undo = state.undoStack.length ? state.undoStack[state.undoStack.length - 1] : null;
       state.path = '';
       loadLedgerName();
       renderStatus();

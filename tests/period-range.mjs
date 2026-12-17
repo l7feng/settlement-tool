@@ -23,12 +23,13 @@ assert.deepEqual({...periodRange('2025-12下/2026-01上')},{start:'2025-12-16',e
 assert.deepEqual({...periodRange('乱七八糟')},{start:'',end:''});
 assert.deepEqual({...periodRange('')},{start:'',end:''});
 
-// 导出侧：明细表头必须有「期间/期间起/期间止」，且行数据用冻结的 period
-assert.match(html,/['"]期间['"],['"]期间起['"],['"]期间止['"]/);
-assert.match(html,/episodes\[e\.epNo\]\.period\|\|periodKey\(e\.date\)/);
-// 期间与编号在 normalizeData 里第一次写入后冻结
-assert.match(html,/e\.period=e\.period\|\|periodKey\(e\.date\)/);
-assert.match(html,/assignDisplayNumbers\(d\)/);
-assert.match(html,/p\.displayNo=Number\(p\.displayNo\)\|\|null/);
+// 导出侧：明细表头必须有「期间/期间起/期间止」，起止由冻结的 period 换算
+assert.match(html,/'期间':\s*period,\s*'期间起':\s*range\.start,\s*'期间止':\s*range\.end/);
+assert.match(html,/QUERY\.periodRange\(period\)/);
+// 期间在首次落账时冻结：旧记录缺 period 时按日期补写一次，之后改口径设置不改写历史
+assert.match(html,/r\.record\.period\s*\|\|\s*QUERY\.periodKey\(r\.date\)/);
+assert.match(html,/rec\.period\s*=\s*rec\.period\s*\|\|\s*QUERY\.periodKey\(rec\.date\)/);
+assert.match(html,/ensurePeriods\(\)/);
+// 重写版页面不再展示项目编号（displayNo），旧页面的 assignDisplayNumbers 断言随结构下架
 
-console.log('PASS 期间：起止日期换算正确，导出写起止列，期间/编号冻结不随设置改写');
+console.log('PASS 期间：起止日期换算正确，导出写起止列，期间冻结不随设置改写');

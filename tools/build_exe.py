@@ -53,6 +53,8 @@ SPEC = os.path.join(ROOT, 'build')
 STAGING = os.path.join(ROOT, 'build', 'staging')
 ENTRY = os.path.join(ROOT, 'src', 'desktop_app.py')
 ICON = os.path.join(WEB_ROOT, 'assets', 'icons', 'app.ico')
+# PyInstaller 的 Windows 资源：由 VERSION 生成，exe 的 FileVersion/ProductVersion 才能自证版本
+VERSION_INFO = os.path.join(ROOT, 'build', 'version_info.txt')
 
 # 打包后必须在 _internal 里存在的东西，缺一个 exe 就白屏或功能缺失
 MUST_HAVE = [
@@ -62,6 +64,49 @@ MUST_HAVE = [
     os.path.join('webview', 'lib', 'Microsoft.Web.WebView2.WinForms.dll'),
     os.path.join('webview', 'lib', 'Microsoft.Web.WebView2.Core.dll'),
 ]
+
+
+def write_version_info(version):
+    """把 VERSION 写成 PyInstaller 的 version-info 文本（Windows 资源的唯一来源）。
+
+    以前 exe 没有版本资源，属性页「文件版本 / 产品版本」是空的，只能靠文件名和
+    `_internal/VERSION` 猜；现在右键属性即可自证，版本号仍只从 VERSION 来。
+    """
+    from PyInstaller.utils.win32.versioninfo import (
+        FixedFileInfo, StringFileInfo, StringStruct, StringTable, VarFileInfo, VarStruct, VSVersionInfo,
+    )
+    numbers = version_numbers(version)
+    info = VSVersionInfo(
+        ffi=FixedFileInfo(filevers=numbers, prodvers=numbers, mask=0x3f, flags=0x0,
+                          OS=0x40004, fileType=0x1, subtype=0x0, date=(0, 0)),
+        kids=[
+            StringFileInfo([StringTable('080404b0', [
+                StringStruct('CompanyName', '7Feng'),
+                StringStruct('FileDescription', '制作结算台'),
+                StringStruct('FileVersion', version),
+                StringStruct('InternalName', NAME),
+                StringStruct('OriginalFilename', NAME + '.exe'),
+                StringStruct('ProductName', '制作结算台'),
+                StringStruct('ProductVersion', version),
+            ])]),
+            VarFileInfo([VarStruct('Translation', [0x0804, 1200])]),
+        ],
+    )
+    os.makedirs(os.path.dirname(VERSION_INFO), exist_ok=True)
+    with open(VERSION_INFO, 'w', encoding='utf-8') as handle:
+        handle.write(str(info))
+    return VERSION_INFO
+
+
+def version_numbers(version):
+    """'2.10.0' → (2, 10, 0, 0)：FixedFileInfo 只吃 4 段整数。"""
+    parts = []
+    for piece in version.split('.'):
+        digits = ''.join(ch for ch in piece if ch.isdigit())
+        parts.append(int(digits) if digits else 0)
+    while len(parts) < 4:
+        parts.append(0)
+    return tuple(parts[:4])
 
 
 def main():
@@ -76,6 +121,8 @@ def main():
         print('[失败] 真源校验未通过：\n%s' % problem)
         return 1
     print('[校验] 真源 = %s（%s）' % (WEB_ROOT, '仓库' if os.path.normcase(WEB_ROOT) == os.path.normcase(ROOT) else '自定义'))
+    info_path = write_version_info(VERSION)
+    print('[版本资源] %s → %s（FileVersion / ProductVersion = %s）' % (VERSION, info_path, VERSION))
     # 打包排除手工备份件（S3-3.5）：.bak 只该留在本机，不该进包
     for stale in os.listdir(os.path.join(WEB_ROOT, 'assets', 'icons')):
         if '.bak' in stale:
@@ -96,6 +143,8 @@ def main():
         '--onedir', '--windowed',
         '--name', NAME,
         '--icon', ICON,
+        # 版本资源：让 exe 的 FileVersion / ProductVersion 与 VERSION 一致
+        '--version-file', VERSION_INFO,
         # 4.11：关 UPX。UPX 压缩后的 exe 常被杀软按启发式判成可疑，且首次解压更慢；
         # 包体大一点换来「不误报、启动快」，对内部工具是划算的。
         '--noupx',

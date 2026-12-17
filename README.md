@@ -1,6 +1,30 @@
 # 制作结算台 · settlement-tool
 
-> 当前发行版：2.9.3，入口 `D:/Apps/settlementtool/app/settlement-tool.exe`（双机现役包）。以下 v2.9.2 及更早段落为历史记录；仓库路径已按 2026-12-06 仓库治理修正为 `D:/Ai-Files/Repos/settlement-tool`。
+> 当前发行版：2.10.2，入口 `D:/Apps/settlementtool/app/settlement-tool.exe`（双机现役包）。以下 v2.9.3 及更早段落为历史记录；仓库路径已按 2026-12-06 仓库治理修正为 `D:/Ai-Files/Repos/settlement-tool`。
+
+## v2.10.2 前端问题修复与待开发标色（2026-12-18）
+
+- 价格弹窗：空等级项目下拉显示「未定级」，保存价格不再把空等级静默改成 A；项目等级 / 计价方式与价格一起改动、一步撤销。
+- 导入：集号只认 EP / N集 / 第N集（不再把日期码当集号）；日期用本地日期；同集按 (日期码, V序号) 比新旧，新版本替换旧版、旧/同版本与手工记录跳过，不再用 `@` 追加重复记录。
+- 批量编辑支持「全部取消排除」；撤销改为 20 步栈；恢复备份先校验结构；导出 Excel 导本月全部记录（忽略筛选）；顶部显示「⚠ 待定级 N 条（¥0）」。
+- 下一阶段接入的入口（结算核对 / 成片校准 / 校准来源 / 检查重复入库 / 侧栏浮动 / 工作台重命名·切换）加橙色「待开发」徽标，设置弹窗的待接入项用橙色提示框。
+- 未接入 `assets/version-reconciliation.js`（版本自动校准，待确认后再做）。
+
+版本自证：`VERSION` / `assets/version.js` 为 2.10.2；本轮只同步现役包 `D:/Apps/settlementtool/app` 的页面与静态资源，未重新打包 exe（exe 资源版本仍为 2.10.1）。
+
+## v2.10.1 导入识别补「新建项目」分支（2026-12-17）
+
+v2.10.0 只把识别结果匹配到账本**已有**项目，文件名里的新项目（如 `曾世女王 01集 1211 V06_Master.wav`）没有落点，整列又回到「选择项目…」。2.10.1 起，识别到名字但账本没有时，项目下拉新增并默认选中「＋新建「曾世女王」」，确认导入时按名建项目（同一批同名只建一个，再次导入直接复用已有项目）；集号、日期、版本、正式/Demo 等原有解析不变，识别不出仍保留手动下拉。新建项目默认「待定级」，不猜等级、不计错钱，到「项目与价格」定级后按正常口径计费。
+
+版本自证：`tools/build_exe.py` 用 `VERSION` 生成 PyInstaller version-info，exe 的 FileVersion / ProductVersion 为 2.10.1；安装位 `D:/Apps/settlementtool/app` 放 `VERSION` 并附 `SHA256SUMS.txt`，可直接 `(Get-Item .\settlement-tool.exe).VersionInfo` 核对。
+
+## v2.10.0 导入自动识别项目与全窗口拖拽（2026-12-17）
+
+导入预览不再每条都手动选项目：路径与文件名会先拆出候选片段（去掉扩展名、`第N集` / `EP12` / `demo` / 日期等尾巴，再由深到浅取目录名），再按「完全相等 > 包含 > 被包含」打分匹配已有项目名与别名，同分视为歧义不猜；整批只识别出一个项目时，其余未识别的行自动沿用它。识别结果只是预填，确认前每条仍可改。
+
+拖拽导入改为窗口级：任意位置拖入都弹遮罩、松手即进导入流程（不再只认顶部 `.drop` 区域），拖入文件夹会递归收集里面的音视频（WAV / MP3 / M4A / FLAC / MP4 等），不再把文件夹当成单个文件。
+
+版本自证：`tools/build_exe.py` 用 `VERSION` 生成 PyInstaller version-info，exe 的 FileVersion / ProductVersion 为 2.10.0；安装位 `D:/Apps/settlementtool/app` 放 `VERSION` 并附 `SHA256SUMS.txt`，可直接 `(Get-Item .\settlement-tool.exe).VersionInfo` 核对。
 
 ## v2.9.1 运行数据统一到 D:/Apps/settlementtool/data（2026-12-15）
 
@@ -296,7 +320,7 @@ settlement-tool/
 D:\Ai-Files\Tools\BuildEnv\Scripts\python.exe tools/build_exe.py
 ```
 
-输出到 `D:/Ai-Files/Tools/Exe/05-制作结算台/settlement-tool-v<版本>/`，同版本重建旧包统一根`Tools/Exe/00-归档`。
+输出并部署到 `D:/Apps/settlementtool/app/`（旧版备份 `D:/Apps/settlementtool/backup/v<版本>/`）；`D:/Ai-Files/Tools/Exe` 自 2026-12-16 起仅为旧版归档，不再作为发布落点。
 打包依赖：`pywebview`、`pythonnet`（打包环境已装）。
 运行依赖：Windows 自带 WebView2 Runtime（Win11 均有）。
 
