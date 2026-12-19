@@ -71,6 +71,10 @@
       "title": "新前端核心流程（布局重写）"
     },
     {
+      "file": "settlement-calendar-page.mjs",
+      "title": "工作日历页与原生下拉可读性"
+    },
+    {
       "file": "settlement-regression.mjs",
       "title": "旧版端到端回归（legacy 基线）"
     }

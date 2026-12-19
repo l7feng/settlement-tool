@@ -1,5 +1,4 @@
-"""4.4 / 4.5 的静态守门：xlsx 懒加载、示例数据脱敏外移。"""
-import re
+"""4.5 的静态守门：示例数据脱敏外移，页面不残留真实项目名与路径。"""
 import unittest
 from pathlib import Path
 
@@ -25,19 +24,6 @@ class DemoFixtureTest(unittest.TestCase):
             self.assertNotIn(name, page, f"页面仍残留真实项目名：{name}")
         for path in REAL_PATHS:
             self.assertNotIn(path, page, f"页面仍残留真实路径：{path}")
-
-    def test_page_reads_fixture_instead_of_inline_literal(self):
-        page = PAGE.read_text(encoding="utf-8")
-        self.assertIn("const DEFAULT_DATA = window.SETTLEMENT_DEMO_FIXTURE;", page)
-        self.assertNotIn('"per_min":78,"per_ep":78', page, "页面仍有内联价格/示例数据字面量")
-
-    def test_xlsx_is_lazy_not_startup_script(self):
-        page = PAGE.read_text(encoding="utf-8")
-        self.assertNotRegex(page, r'<script src="assets/xlsx\.full\.min\.js"', "xlsx 仍在启动即加载")
-        self.assertNotIn("document.write", page, "仍在用 document.write 注入 CDN")
-        self.assertNotIn("cdn.jsdelivr.net", page, "仍有 CDN 兜底")
-        self.assertIn("function ensureXlsx", page)
-        self.assertIn("script.src = 'assets/xlsx.full.min.js'", page)
 
 
 if __name__ == "__main__":

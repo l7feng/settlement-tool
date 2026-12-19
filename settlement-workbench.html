@@ -113,7 +113,7 @@
   .hm-legend{display:flex;align-items:center;gap:4px;font-size:10px;color:#7f8a97}
   .hm-legend i{width:12px;height:12px;border-radius:2.5px;display:inline-block}
   .hm-legend i.lv1{background:#1e3b5c}.hm-legend i.lv2{background:#275d92}.hm-legend i.lv3{background:#347fc9}.hm-legend i.lv4{background:#66aef0}
-  .hm-stats{display:flex;gap:20px;flex-wrap:wrap;font-size:11.5px;color:#8f99a4;border-top:1px solid var(--line);padding-top:9px;margin-top:3px}
+  .hm-stats{display:flex;gap:20px;flex-wrap:wrap;font-size:11.5px;color:var(--sub);border-top:1px solid var(--line);padding-top:9px;margin-top:3px}
   .hm-stats b{color:#e8ecf1}
   body.light .hm-cell{background:#ebeef2}
   body.light .hm-cell.lv1{background:#d6e6fb}
@@ -133,7 +133,7 @@
   .grp-row{display:flex;align-items:center;gap:9px;padding:6px 14px;font-size:12px;background:rgba(255,255,255,.035);border-bottom:1px solid rgba(255,255,255,.05);position:sticky;top:31px;z-index:3;backdrop-filter:blur(4px);min-width:820px}
   .grp-row .caret{color:#7f8a97;font-size:10px;border:0;background:none;padding:0;width:14px}
   .grp-row .nm{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%}
-  .grp-row .sum{color:#8f99a4;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .grp-row .sum{color:var(--sub);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .grp-row .fee{margin-left:auto;font-weight:650;color:#e8ecf1;white-space:nowrap}
   .row{display:grid;grid-template-columns:minmax(190px,250px) 74px 96px 84px 66px 86px 96px minmax(96px,1fr);align-items:center;padding:6px 14px;border-bottom:1px solid rgba(255,255,255,.045);font-size:12.5px;gap:4px;cursor:pointer}
   .row:hover{background:rgba(255,255,255,.035)}
@@ -147,7 +147,7 @@
   .tag.auto{border-color:rgba(76,141,255,.4);color:#9dbcf5;background:rgba(76,141,255,.10)}
   .tag.g{border-color:rgba(63,185,80,.35);color:#7bd189;background:rgba(63,185,80,.10)}
   .tag.m{border-color:rgba(255,159,92,.35);color:#ffb27a;background:rgba(255,159,92,.10)}
-  .total{display:flex;align-items:center;gap:12px;padding:8px 14px;font-size:12px;color:#8f99a4;border-top:1px solid var(--line);flex:0 0 auto;background:rgba(0,0,0,.20);flex-wrap:wrap}
+  .total{display:flex;align-items:center;gap:12px;padding:8px 14px;font-size:12px;color:var(--sub);border-top:1px solid var(--line);flex:0 0 auto;background:rgba(0,0,0,.20);flex-wrap:wrap}
   .total b{color:#e8ecf1;font-weight:650}
   .total .spacer{flex:1}
   .side{border-left:1px solid var(--line);padding:11px;display:flex;flex-direction:column;gap:9px;background:rgba(255,255,255,.02);overflow:auto}
@@ -180,12 +180,12 @@
   body.light .combo-item.on{background:rgba(76,141,255,.14);color:#111}
   @media (max-height:640px){.combo-list{max-height:140px}}
   .more{height:29px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.035);display:flex;align-items:center;padding:0 10px;font-size:11.5px;color:#aab3bd;gap:6px;width:100%}
-  .more .n{font-size:10px;color:#8f99a4;border:1px solid var(--line);border-radius:5px;padding:0 5px}
+  .more .n{font-size:10px;color:var(--sub);border:1px solid var(--line);border-radius:5px;padding:0 5px}
   .more .spacer{flex:1}
   .more-panel{display:none;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:10px;padding:9px;background:rgba(0,0,0,.18)}
   .more-panel.open{display:flex}
   .side .hintbox{border:1px solid var(--line);border-radius:11px;padding:10px;font-size:11.5px;color:#7f8a97;background:rgba(255,255,255,.025);line-height:1.7}
-  .side .active{margin-top:auto;border-top:1px solid var(--line);padding-top:8px;display:flex;align-items:center;font-size:11.5px;color:#8f99a4;gap:4px}
+  .side .active{margin-top:auto;border-top:1px solid var(--line);padding-top:8px;display:flex;align-items:center;font-size:11.5px;color:var(--sub);gap:4px}
   .side .active b{color:#e8ecf1;margin:0 2px}
   .side .active .clr{margin-left:auto;color:#9dbcf5;border:0;background:none;padding:0}
   .status{height:26px;flex:0 0 26px;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:11px;color:#6f7883;border-top:1px solid var(--line);background:rgba(0,0,0,.25);overflow:hidden}
@@ -201,7 +201,7 @@
   .modal .mf{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:9px;justify-content:flex-end;position:sticky;bottom:0;background:#171b22}
   .form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .form .full{grid-column:1/-1}
-  .form label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:#8f99a4}
+  .form label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--sub)}
   .form input,.form select{height:32px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);padding:0 9px;font:inherit;font-size:13px;width:100%}
   .form .check{flex-direction:row;align-items:center;gap:8px}
   .form .check input{width:16px;height:16px}
@@ -225,6 +225,141 @@
   .ledger.pending{border-color:rgba(255,159,92,.70)}
   .ledger.pending .menu{color:#ffb86b}
   .hintbox.warn{color:#ffd9a8;border:1px solid rgba(255,159,92,.60);background:rgba(255,159,92,.12)}
+  /* ── 2.11.0：原生控件可读性 + 浅色主题补全 + 工作日历页 ── */
+  html{color-scheme:dark}
+  body.light{color-scheme:light}
+  select{color-scheme:inherit}
+  select option,select optgroup{background-color:#1b212b;color:#e8ecf1}
+  body.light select option,body.light select optgroup{background-color:#fff;color:#1b2027}
+  input[type=checkbox],input[type=radio]{accent-color:var(--blue)}
+  select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid rgba(76,141,255,.85);outline-offset:2px}
+  button:disabled,.btn:disabled{opacity:.45;cursor:not-allowed}
+  body.light .select,body.light input[type=month],body.light input[type=date],body.light .field input[type=search]{background-color:#fff;color:#1b2027}
+  body.light .select{background-image:linear-gradient(45deg,transparent 50%,#5b6776 50%),linear-gradient(135deg,#5b6776 50%,transparent 50%)}
+  body.light .nav .it{color:#3c4654}
+  body.light .nav .it:hover{background:rgba(15,23,42,.05)}
+  body.light .nav .it.on{color:#164a9c}
+  body.light .nav .grp{color:#77828f}
+  body.light .chip{color:#174a9c;border-color:rgba(76,141,255,.35)}
+  body.light .chip .x{color:#4f6f9f}
+  body.light .chip .x:hover{background:rgba(76,141,255,.14);color:#123f91}
+  body.light .chips .clr{color:#5f6d7e}
+  body.light .chips .scope b{color:#1b2027}
+  body.light .kpi .foot,body.light .cal .head .meta{color:#5b6776}
+  body.light .d{color:#6b7684}
+  body.light .d:hover{background:rgba(76,141,255,.08);color:#1b2027}
+  body.light .d.has{color:#1f5fbf}
+  body.light .d.today{color:#b25a12}
+  body.light .d.on{background:rgba(76,141,255,.18);color:#123f91;box-shadow:inset 0 0 0 1px rgba(76,141,255,.55)}
+  body.light .btn{background:#fff;color:#1b2027}
+  body.light .btn:hover{background:#eef3fb}
+  body.light .btn.ghost{background:transparent}
+  body.light .btn.ghost:hover{background:#eef3fb}
+  body.light .btn.primary{background:var(--blue);color:#fff}
+  body.light .btn.primary:hover{filter:brightness(1.05)}
+  body.light .btn.pending{color:#a3530e;border-color:#e3a15d;background:#fff4e6}
+  body.light .nav .it.pending{color:#a3530e}
+  body.light .nav .it.pending i{background:#c66a18}
+  body.light .nav .it.pending:hover{background:#fff3e3}
+  body.light .nav .it.pending.on{background:#fff0dc;color:#7a3e0c}
+  body.light .ledger.pending .menu{color:#a3530e}
+  body.light .thead{color:#5b6776}
+  body.light .thead .active{color:#1b2027}
+  body.light .thead .arrow{color:#8a96a5}
+  body.light .grp-row{border-bottom-color:#dce3ec}
+  body.light .grp-row .caret{color:#5b6776}
+  body.light .grp-row .sum{color:#556273}
+  body.light .grp-row .fee{color:#1b2027}
+  body.light .row{border-bottom-color:#eef2f7}
+  body.light .row:hover{background:rgba(76,141,255,.05)}
+  body.light .row .ep,body.light .row .date,body.light .row .dur,body.light .row .grade,body.light .row .type,body.light .row .price{color:#2a3440}
+  body.light .row .ep .tag{color:#53606f}
+  body.light .total{background:#f1f5fa;color:#556273}
+  body.light .total b{color:#1b2027}
+  body.light .status{background:#eef2f7;color:#5e6a78}
+  body.light .status .undo{color:#1f5fbf}
+  body.light .status .undo[disabled]{color:#9aa4af}
+  body.light .field label{color:#5b6776}
+  body.light .field .select,body.light .field input[type=search]{background-color:#fff}
+  body.light .more{color:#4b5868;background:#fff}
+  body.light .more .n{color:#5b6776}
+  body.light .more-panel{background:#f7f9fc}
+  body.light .combo-trigger{background:#fff}
+  body.light .combo-trigger .ar{color:#5b6776}
+  body.light .combo-pop input{background:#fff}
+  body.light .side .hintbox{color:#556273;background:#f7f9fc}
+  body.light .hintbox.warn{color:#7a3e0c;background:#fff3e3;border-color:#f0b16e}
+  body.light .side .active{color:#556273}
+  body.light .side .active b{color:#1b2027}
+  body.light .form label{color:#5b6776}
+  body.light .form input,body.light .form select,body.light input[data-price]{background:#fff;color:#1b2027;border-color:#cfd7e3}
+  body.light .modal-back{background:rgba(15,23,42,.42)}
+  body.light .hm-stats{color:#556273}
+  body.light .hm-stats b{color:#1b2027}
+  .view{display:flex;flex-direction:column;gap:9px;flex:1 1 auto;min-height:0;min-width:0}
+  .view[hidden]{display:none}
+  #calendarView{flex:0 0 auto}
+  .calpage{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px}
+  .calpage-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .calpage-nav{display:flex;align-items:center;gap:7px}
+  .calpage-title{font-size:19px;font-weight:700;letter-spacing:.3px;min-width:126px;text-align:center;white-space:nowrap}
+  .calpage-sub{font-size:11.5px;color:var(--sub);margin-left:3px;white-space:nowrap}
+  .calpage-stats{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-left:auto}
+  .cp-stat{border:1px solid var(--line);border-radius:10px;padding:4px 10px;background:color-mix(in srgb,var(--text) 4%,transparent);font-size:11.5px;color:var(--sub);white-space:nowrap}
+  .cp-stat b{color:var(--text);font-size:14px;font-weight:700;margin-left:4px}
+  .cp-stat.warn{color:var(--warn);border-color:rgba(255,159,92,.45)}
+  .cp-stat.warn b{color:var(--warn)}
+  .cal-dow-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding:0 1px;font-size:11.5px;color:var(--sub);text-align:center}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+  .cal-cell{min-height:116px;border:1px solid var(--line);border-radius:11px;background:var(--panel);padding:7px 8px 6px;display:flex;flex-direction:column;gap:3px;text-align:left;color:var(--text);transition:border-color .15s,background .15s;overflow:hidden;font:inherit}
+  .cal-cell:hover{border-color:rgba(76,141,255,.55);background:var(--blue-dim)}
+  .cal-cell.blank{visibility:hidden;pointer-events:none}
+  .cal-cell.today{border-color:rgba(255,159,92,.72)}
+  .cal-cell.selected{background:var(--blue-dim);border-color:rgba(76,141,255,.75);box-shadow:inset 0 0 0 1px rgba(76,141,255,.22)}
+  .cal-cell .cal-daynum{font-size:12.5px;font-weight:650;color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:4px;line-height:1.2}
+  .cal-cell.today .cal-daynum{color:var(--warn)}
+  .cal-cell .cal-today-tag{font-size:9px;font-weight:700;color:var(--warn);border:1px solid rgba(255,159,92,.4);border-radius:4px;padding:0 3px;line-height:1.5}
+  .cal-lines{display:flex;flex-direction:column;gap:2px;min-height:0;flex:1;overflow:hidden}
+  .cal-line{display:flex;align-items:baseline;gap:4px;font-size:11px;line-height:1.5;min-width:0}
+  .cal-line .p{font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56%}
+  .cal-line .e{color:var(--blue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cal-line .w{font-size:9.5px;color:var(--warn);flex:0 0 auto}
+  .cal-more{font-size:10px;color:var(--sub);line-height:1.3}
+  .cal-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:4px;padding-top:3px;font-size:10.5px;color:var(--sub);white-space:nowrap;line-height:1.2}
+  .cal-foot .amt{color:var(--text);font-weight:650}
+  .cal-cell.no-data .cal-foot{visibility:hidden}
+  body.light .cal-cell .cal-line .e{color:#1f5fbf}
+  .cal-lower{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,.9fr);gap:10px;margin-top:2px}
+  @media (max-width:1150px){.cal-lower{grid-template-columns:1fr}}
+  .cal-card{border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--text) 2.5%,transparent);padding:10px 12px;min-width:0}
+  .cal-card h3{margin:0 0 7px;font-size:12.5px;font-weight:650;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .cal-card h3 .sub{font-weight:400;color:var(--sub);font-size:11px}
+  .cal-card h3 .spacer{flex:1}
+  .cal-detail-table{width:100%;border-collapse:collapse;font-size:11.5px}
+  .cal-detail-table th,.cal-detail-table td{padding:4px 6px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+  .cal-detail-table th{color:var(--sub);font-weight:500}
+  .cal-detail-table td.r,.cal-detail-table th.r{text-align:right}
+  .cal-detail-table td.nm{max-width:200px;overflow:hidden;text-overflow:ellipsis}
+  .cal-detail-table tr:last-child td{border-bottom:0}
+  .cal-empty{font-size:11.5px;color:var(--sub);padding:8px 0}
+  .cal-proj-list{display:flex;flex-direction:column;gap:7px}
+  .cal-proj-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;align-items:center;font-size:11.5px}
+  .cal-proj-row .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cal-proj-row .val{color:var(--sub);white-space:nowrap}
+  .cal-proj-bar{grid-column:1/-1;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+  .cal-proj-bar i{display:block;height:100%;background:linear-gradient(90deg,#4c8dff,#78b6ff);border-radius:2px}
+  .psel{height:28px;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);padding:0 7px;font:inherit;font-size:12px}
+  .psel.grade-empty{color:#ffb86b}
+  body.light .psel{background:#fff;color:#1b2027}
+  body.light .psel.grade-empty{color:#a3530e}
+  #importList input,#importList select{height:28px;border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.05);color:var(--text);padding:0 6px;font:inherit;font-size:11.5px;min-width:0}
+  body.light #importList input,body.light #importList select{background:#fff;color:#1b2027}
+  .scope .pending{color:var(--warn)}
+  .btn.danger{color:#ff8e8e;border-color:rgba(255,107,107,.35)}
+  body.light .btn.danger{color:#c62828;border-color:#efb3b3;background:#fff6f6}
+  body.light .chips .scope .pending,body.light .cp-stat.warn,body.light .cp-stat.warn b,body.light .cal-line .w,body.light .cal-cell.today .cal-daynum,body.light .cal-cell .cal-today-tag{color:#a3530e}
+  .price-grade,.status-tag{color:#9dbcf5}
+  body.light .price-grade,body.light .status-tag,body.light .tag.auto,body.light .side .active .clr{color:#1f5fbf}
 </style>
 </head>
 <body>
@@ -243,14 +378,13 @@
   <div class="spacer"></div>
   <button class="btn ghost" data-act="settings">设置</button>
   <button class="btn primary" data-act="export">导出 Excel</button>
-  <span class="select" title="界面语言">中文</span>
-  <span class="select" title="界面缩放">100%</span>
 </header>
 
 <div class="body">
   <nav class="nav">
     <div class="grp">日常</div>
     <button class="it on" data-nav="records"><i></i><span class="k">记录登记</span><span class="n" id="navRecordCount">0</span></button>
+    <button class="it" data-nav="calendar"><i></i><span class="k">工作日历</span><span class="n">月历</span></button>
     <button class="it" data-nav="prices"><i></i><span class="k">项目与价格</span></button>
     <button class="it pending" data-nav="audit" title="下一阶段接入（待开发）"><i></i><span class="k">结算核对</span><span class="todo">待开发</span></button>
     <div class="grp">核对</div>
@@ -264,6 +398,7 @@
 
   <section class="main">
     <div class="chips" id="chips"></div>
+    <section id="recordsView" class="view">
     <div class="kpis">
       <div class="kpi"><div class="l">工作记录数</div><div class="v"><span id="kpiCount">0</span><span class="u">条</span></div><div class="foot" id="kpiCountFoot">计价 0 条 · 不计价 0 条</div></div>
       <div class="kpi"><div class="l">工作时长</div><div class="v"><span id="kpiMin">0.0</span><span class="u">分钟</span></div><div class="foot">按秒汇总后一次折算 · 与导出口径一致</div></div>
@@ -291,6 +426,28 @@
       </div>
       <div class="total" id="total"></div>
     </div>
+    </section>
+
+    <section id="calendarView" class="view" hidden>
+      <div class="calpage">
+        <div class="calpage-head">
+          <div class="calpage-nav">
+            <button class="btn" id="cpPrev" title="上个月">‹ 上月</button>
+            <div class="calpage-title" id="cpTitle"></div>
+            <button class="btn" id="cpNext" title="下个月">下月 ›</button>
+            <button class="btn ghost" id="cpToday">回到本月</button>
+            <span class="calpage-sub" id="cpSub"></span>
+          </div>
+          <div class="calpage-stats" id="cpStats"></div>
+        </div>
+        <div class="cal-dow-row"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+        <div class="cal-grid" id="cpGrid"></div>
+        <div class="cal-lower">
+          <div class="cal-card" id="cpDetail"></div>
+          <div class="cal-card" id="cpProjects"></div>
+        </div>
+      </div>
+    </section>
   </section>
 
   <aside class="side">
@@ -320,7 +477,7 @@
 </div>
 
 <footer class="status">
-  <span style="color:#9dbcf5">新前端 · 布局重写版</span>
+  <span class="status-tag">新前端 · 布局重写版</span>
   <span id="statusLedger">账本加载中…</span>
   <span id="statusPath">数据目录 —</span>
   <span id="statusBackup">周备份 —</span>
@@ -347,6 +504,8 @@
     ui: loadUi(),
     filters: {q:'', project:'', grade:'', billing:'', type:'', work:'', mode:'', from:'', to:'', date:''},
     month: monthOf(new Date()),
+    view: 'records',
+    calSelected: '',
     sort: {key:'episode', dir:1},
     selected: new Set(),
     collapsed: new Set(),
@@ -482,8 +641,9 @@
     return {text:key, version};
   }
 
-  function filtered(records) {
+  function filtered(records, opts) {
     const f = state.filters;
+    const ignoreDate = !!(opts && opts.ignoreDate);
     const q = f.q.trim().toLowerCase();
     return records.filter(row => {
       if (f.project && row.project.name !== f.project) return false;
@@ -500,7 +660,7 @@
       if (f.mode && (row.record.mode || row.project.mode) !== f.mode) return false;
       if (f.from && (!row.date || row.date < f.from)) return false;
       if (f.to && (!row.date || row.date > f.to)) return false;
-      if (f.date && row.date !== f.date) return false;
+      if (!ignoreDate && f.date && row.date !== f.date) return false;
       if (q) {
         const label = labelOf(row).text;
         const epRaw = row.record.episodeNo ? ('EP' + Number(row.record.episodeNo)) : '';
@@ -534,6 +694,7 @@
     renderChips(list);
     renderKpis(list, filtered(all));
     renderCalendar(inMonth, list);
+    renderCalendarPage(inMonth);
     renderTable(list);
     renderSide(all);
     renderStatus();
@@ -548,7 +709,7 @@
     if (state.filters.date) chips.push(chip('日期 ' + state.filters.date.slice(5), 'date'));
     const html = chips.join('') + '<button class="clr" id="clearAll">清除全部</button><div class="spacer"></div>' +
       '<span class="scope">工作明细 · <b>' + sum.eps + ' 条</b> · <b>' + sum.min + ' 分</b> · <b>' + masked(money(sum.fee)) + '</b>' +
-      (sum.pending ? ' · <b style="color:#ffb86b" title="这些记录所在项目未定级，金额按 ¥0 计">⚠ 待定级 ' + sum.pending + ' 条（¥0）</b>' : '') + '</span>';
+      (sum.pending ? ' · <b class="pending" title="这些记录所在项目未定级，金额按 ¥0 计">⚠ 待定级 ' + sum.pending + ' 条（¥0）</b>' : '') + '</span>';
     const box = $('#chips');
     box.innerHTML = html;
     $$('#chips .x').forEach(btn => btn.onclick = () => {
@@ -610,6 +771,206 @@
   function calCollapsed() {
     if (typeof state.ui.calCollapsed === 'boolean') return state.ui.calCollapsed;
     return window.innerHeight < 640;
+  }
+
+  function weekName(dateKey) {
+    const d = new Date(dateKey + 'T00:00:00');
+    return '周' + ['日','一','二','三','四','五','六'][d.getDay()];
+  }
+
+  // 压缩同一天的集号：EP01-04、EP07；非数字集号（Demo 等）按标签列出并去重。
+  function compressEpNumbers(rows) {
+    const nums = new Set();
+    const labels = [];
+    rows.forEach(row => {
+      const key = String(row.key || '');
+      const m = key.match(/^(\d+)(?:@|$)/);
+      if (m) { nums.add(Number(m[1])); return; }
+      const label = labelOf(row).text;
+      if (label && !labels.includes(label)) labels.push(label);
+    });
+    const arr = Array.from(nums).sort((a, b) => a - b);
+    const parts = [];
+    for (let i = 0; i < arr.length; i++) {
+      let j = i;
+      while (j + 1 < arr.length && arr[j + 1] === arr[j] + 1) j++;
+      const a = String(arr[i]).padStart(2, '0');
+      const b = String(arr[j]).padStart(2, '0');
+      if (j - i >= 2) parts.push('EP' + a + '-' + b);
+      else if (j - i === 1) parts.push('EP' + a + '、EP' + b);
+      else parts.push('EP' + a);
+      i = j;
+    }
+    labels.forEach(label => parts.push(label));
+    return {text: parts.join('、'), count: nums.size + labels.length};
+  }
+
+  function calDayGroups(rows) {
+    const groups = new Map();
+    rows.forEach(row => {
+      if (!groups.has(row.project.name)) groups.set(row.project.name, []);
+      groups.get(row.project.name).push(row);
+    });
+    return Array.from(groups.entries()).map(([name, items]) => {
+      const eps = compressEpNumbers(items);
+      const types = Array.from(new Set(items.map(x => x.workType).filter(t => t && t !== '混音')));
+      return {name, eps: eps.text || (items.length + '条'), epCount: eps.count, types};
+    }).sort((a, b) => (b.epCount - a.epCount) || a.name.localeCompare(b.name, 'zh'));
+  }
+
+  function renderCalendarPage(inMonth) {
+    const pool = filtered(inMonth, {ignoreDate: true});
+    const [y, m] = state.month.split('-').map(Number);
+    const daysInMonth = new Date(y, m, 0).getDate();
+    const todayKey = localDate();
+    const byDay = new Map();
+    pool.forEach(row => {
+      const key = String(row.date || '').slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(key) || key.slice(0, 7) !== state.month) return;
+      if (!byDay.has(key)) byDay.set(key, []);
+      byDay.get(key).push(row);
+    });
+    const dataDates = Array.from(byDay.keys()).sort();
+    if (!state.calSelected || state.calSelected.slice(0, 7) !== state.month) {
+      const fromFilter = state.filters.date && state.filters.date.slice(0, 7) === state.month ? state.filters.date : '';
+      state.calSelected = fromFilter || (dataDates.length ? dataDates[dataDates.length - 1] : (todayKey.slice(0, 7) === state.month ? todayKey : ''));
+    }
+    const selected = state.calSelected;
+    const sum = summarize(pool);
+    const avg = dataDates.length ? sum.fee / dataDates.length : 0;
+    const pending = sum.pending
+      ? '<span class="cp-stat warn">待定级<b>' + sum.pending + '</b>条</span>'
+      : '';
+    $('#cpTitle').textContent = y + '年' + m + '月';
+    $('#cpSub').textContent = daysInMonth + ' 天 · 有记录 ' + dataDates.length + ' 天';
+    $('#cpStats').innerHTML =
+      '<span class="cp-stat">条数<b>' + sum.eps + '</b></span>' +
+      '<span class="cp-stat">时长<b>' + sum.min.toFixed(1) + '</b>分</span>' +
+      '<span class="cp-stat">金额<b>' + masked(money(sum.fee)) + '</b></span>' +
+      (dataDates.length ? '<span class="cp-stat">日均<b>' + masked(money(avg)) + '</b></span>' : '') +
+      pending + '<button class="eye" id="cpEye" title="显示 / 隐藏金额">' + (state.ui.amountVisible ? '◉' : '○') + '</button>';
+
+    const first = new Date(y, m - 1, 1);
+    const offset = (first.getDay() + 6) % 7; // 周一为一周第一列
+    let gridHtml = '';
+    for (let i = 0; i < offset; i++) gridHtml += '<div class="cal-cell blank" aria-hidden="true"></div>';
+    for (let d = 1; d <= daysInMonth; d++) {
+      const key = state.month + '-' + pad(d);
+      const rows = byDay.get(key) || [];
+      const groups = calDayGroups(rows);
+      const epTotal = groups.reduce((s, g) => s + g.epCount, 0);
+      const min = rows.reduce((s, r) => s + r.sec, 0) / 60;
+      const fee = rows.reduce((s, r) => s + r.fee, 0);
+      const title = key + ' ' + weekName(key) + ' · ' + (rows.length ? (epTotal + ' 集 / ' + min.toFixed(1) + ' 分 / ' + masked(money(fee))) : '无工作记录');
+      const cls = ['cal-cell'];
+      if (!rows.length) cls.push('no-data');
+      if (key === todayKey) cls.push('today');
+      if (key === selected) cls.push('selected');
+      const lines = groups.slice(0, 4).map(g =>
+        '<div class="cal-line"><span class="p" title="' + escAttr(g.name) + '">' + esc(g.name) + '</span>' +
+        '<span class="e">' + esc(g.eps) + '</span>' +
+        (g.types.length ? '<span class="w">' + esc(g.types.join('/')) + '</span>' : '') + '</div>'
+      ).join('');
+      const more = groups.length > 4 ? '<div class="cal-more">还有 ' + (groups.length - 4) + ' 个项目</div>' : '';
+      const foot = rows.length
+        ? '<div class="cal-foot"><span>' + epTotal + '集 · ' + min.toFixed(1) + ' 分</span><span class="amt">' + masked(money(Math.round(fee * 100) / 100)) + '</span></div>'
+        : '<div class="cal-foot"><span></span><span></span></div>';
+      gridHtml += '<button type="button" class="' + cls.join(' ') + '" data-date="' + key + '" title="' + escAttr(title) + '" aria-label="' + escAttr(title) + '" aria-pressed="' + (key === selected ? 'true' : 'false') + '">' +
+        '<div class="cal-daynum"><span>' + d + '</span>' + (key === todayKey ? '<span class="cal-today-tag">今天</span>' : '') + '</div>' +
+        '<div class="cal-lines">' + lines + more + '</div>' + foot + '</button>';
+    }
+    const grid = $('#cpGrid');
+    grid.innerHTML = gridHtml;
+    $$('#cpGrid .cal-cell[data-date]').forEach(cell => {
+      cell.onclick = () => {
+        state.calSelected = cell.dataset.date;
+        renderCalendarPage(rowsByMonth(allRecords()));
+      };
+    });
+
+    // 选中日明细
+    const detail = $('#cpDetail');
+    if (!selected) {
+      detail.innerHTML = '<h3>当日明细</h3><div class="cal-empty">这个月还没有工作记录。切换月份或放宽筛选后再看。</div>';
+    } else {
+      const rows = (byDay.get(selected) || []).slice().sort((a, b) => a.project.name.localeCompare(b.project.name, 'zh') || ((Number(a.record.episodeNo) || 0) - (Number(b.record.episodeNo) || 0)) || a.key.localeCompare(b.key));
+      const daySum = summarize(rows);
+      const head = '<h3>' + Number(selected.slice(5, 7)) + '月' + Number(selected.slice(8, 10)) + '日 ' + weekName(selected) +
+        '<span class="sub">' + daySum.eps + ' 条 · ' + daySum.min.toFixed(1) + ' 分 · ' + masked(money(daySum.fee)) + '</span><span class="spacer"></span>' +
+        (rows.length ? '<button class="btn ghost sm" id="cpOpenDay">在记录页查看当日</button>' : '') + '</h3>';
+      if (!rows.length) {
+        detail.innerHTML = head + '<div class="cal-empty">当天没有' + (hasNonDateFilters() ? '符合当前筛选的' : '') + '工作记录。</div>';
+      } else {
+        const trs = rows.map(row => {
+          const label = labelOf(row);
+          const version = label.version ? ' <span class="tag">' + esc(label.version) + '</span>' : '';
+          return '<tr><td class="nm" title="' + escAttr(row.project.name) + '">' + esc(row.project.name) + '</td>' +
+            '<td>' + esc(label.text) + version + '</td><td>' + esc(row.workType) + '</td>' +
+            '<td class="r">' + (row.sec / 60).toFixed(1) + ' 分</td><td class="r">' + masked(money(row.fee)) + '</td></tr>';
+        }).join('');
+        detail.innerHTML = head + '<table class="cal-detail-table"><thead><tr><th>项目</th><th>集号</th><th>工作</th><th class="r">时长</th><th class="r">金额</th></tr></thead><tbody>' + trs + '</tbody></table>';
+      }
+    }
+    const openDay = $('#cpOpenDay');
+    if (openDay) openDay.onclick = () => {
+      state.filters.date = selected;
+      setView('records');
+      refresh();
+    };
+
+    // 本月项目速览（参考行业工具的项目盈利概览）
+    const byProject = new Map();
+    pool.forEach(row => {
+      if (!byProject.has(row.project.name)) byProject.set(row.project.name, []);
+      byProject.get(row.project.name).push(row);
+    });
+    const projRows = Array.from(byProject.entries()).map(([name, items]) => {
+      const s = summarize(items);
+      return {name, sum: s};
+    }).sort((a, b) => (b.sum.fee - a.sum.fee) || (b.sum.min - a.sum.min) || a.name.localeCompare(b.name, 'zh'));
+    const projBox = $('#cpProjects');
+    if (!projRows.length) {
+      projBox.innerHTML = '<h3>本月项目速览</h3><div class="cal-empty">本月还没有工作记录。</div>';
+    } else {
+      const totalMin = projRows.reduce((s, x) => s + x.sum.min, 0) || 1;
+      const totalFee = projRows.reduce((s, x) => s + x.sum.fee, 0) || 1;
+      const listHtml = projRows.map(x => {
+        const base = state.ui.amountVisible ? (x.sum.fee / totalFee) : (x.sum.min / totalMin);
+        const pct = Math.max(3, Math.min(100, Math.round(base * 100)));
+        return '<div class="cal-proj-row"><span class="nm" title="' + escAttr(x.name) + '">' + esc(x.name) + '</span>' +
+          '<span class="val">' + x.sum.eps + ' 条 · ' + x.sum.min.toFixed(1) + ' 分 · ' + masked(money(x.sum.fee)) + '</span>' +
+          '<div class="cal-proj-bar"><i style="width:' + pct + '%"></i></div></div>';
+      }).join('');
+      projBox.innerHTML = '<h3>本月项目速览<span class="sub">共 ' + projRows.length + ' 个项目</span></h3><div class="cal-proj-list">' + listHtml + '</div>';
+    }
+
+    $('#cpEye').onclick = () => {
+      state.ui.amountVisible = !state.ui.amountVisible;
+      saveUi();
+      refresh();
+    };
+    $('#cpPrev').onclick = () => shiftMonth(-1);
+    $('#cpNext').onclick = () => shiftMonth(1);
+    $('#cpToday').onclick = () => {
+      state.month = monthOf(new Date());
+      state.filters.date = '';
+      state.calSelected = '';
+      $('#monthInput').value = state.month;
+      refresh();
+    };
+  }
+
+  function hasNonDateFilters() {
+    return Object.keys(state.filters).some(k => k !== 'date' && String(state.filters[k] || '').trim());
+  }
+
+  function setView(view) {
+    state.view = view === 'calendar' ? 'calendar' : 'records';
+    $('#recordsView').hidden = state.view !== 'records';
+    $('#calendarView').hidden = state.view !== 'calendar';
+    $$('[data-nav]').forEach(b => b.classList.toggle('on', b.dataset.nav === state.view));
+    const main = $('.main');
+    if (main) main.scrollTop = 0;
   }
 
   function renderTable(list) {
@@ -804,7 +1165,7 @@
         field('等级覆盖', selectF('grade', ['','A','B','C','D'], rec.grade || '')) +
         '<label class="check" style="grid-column:1/-1"><input type="checkbox" data-f="excluded" ' + (rec.excluded ? 'checked' : '') + '> 手动排除（不计价）</label>' +
       '</div><div class="hintbox" style="margin-top:2px">修改直接落账并写入撤销栈；单价按项目价格与等级重算，改价不会回溯到已有快照。</div>',
-      '<button class="btn" data-close>取消</button><button class="btn" data-del style="margin-right:auto;color:#ff8e8e">删除该条</button><button class="btn primary" data-save>保存</button>');
+      '<button class="btn" data-close>取消</button><button class="btn danger" data-del style="margin-right:auto">删除该条</button><button class="btn primary" data-save>保存</button>');
     modal.querySelector('[data-save]').onclick = () => {
       const next = Object.assign({}, rec);
       next.date = modal.querySelector('[data-f="date"]').value || rec.date;
@@ -866,22 +1227,22 @@
     const rows = ['A','B','C','D'].map(g => {
       const p = prices[g] || {per_min:'', per_ep:''};
       return '<div style="display:grid;grid-template-columns:52px 1fr 1fr;gap:8px;align-items:center">' +
-        '<b style="color:#9dbcf5">' + g + '</b>' +
-        '<label style="font-size:11px;color:#8f99a4">每分钟<input data-price="' + g + '" data-kind="per_min" type="number" step="0.01" value="' + escAttr(p.per_min ?? '') + '" style="margin-top:3px"></label>' +
-        '<label style="font-size:11px;color:#8f99a4">每集<input data-price="' + g + '" data-kind="per_ep" type="number" step="0.01" value="' + escAttr(p.per_ep ?? '') + '" style="margin-top:3px"></label>' +
+        '<b class="price-grade">' + g + '</b>' +
+        '<label style="font-size:11px;color:var(--sub)">每分钟<input data-price="' + g + '" data-kind="per_min" type="number" step="0.01" value="' + escAttr(p.per_min ?? '') + '" style="margin-top:3px"></label>' +
+        '<label style="font-size:11px;color:var(--sub)">每集<input data-price="' + g + '" data-kind="per_ep" type="number" step="0.01" value="' + escAttr(p.per_ep ?? '') + '" style="margin-top:3px"></label>' +
         '</div><style>input[data-price]{width:100%;height:30px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);padding:0 8px;font:inherit}</style>';
     }).join('');
     const modal = openModal('项目与价格',
-      '<div style="font-size:12px;color:#8f99a4">默认单价（A–D）。修改只影响之后新产生的记录；已有记录保留原单价快照。</div>' + rows +
-      '<div style="font-size:12px;color:#8f99a4;margin-top:6px">项目默认等级 / 计价方式（「未定级」按 ¥0 计，不猜等级）</div>' +
+      '<div style="font-size:12px;color:var(--sub)">默认单价（A–D）。修改只影响之后新产生的记录；已有记录保留原单价快照。</div>' + rows +
+      '<div style="font-size:12px;color:var(--sub);margin-top:6px">项目默认等级 / 计价方式（「未定级」按 ¥0 计，不猜等级）</div>' +
       '<div id="projList">' + state.business.projects.map((p, i) => {
         const curGrade = p.grade || '';
         const curMode = p.mode || '按时长';
         return '<div style="display:grid;grid-template-columns:1fr 78px 104px;gap:8px;align-items:center;margin-top:5px">' +
           '<div style="font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="' + escAttr(p.name) + '">' + esc(p.name) + '</div>' +
-          '<select data-proj="' + i + '" data-field="grade" style="height:28px;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:' + (curGrade ? 'var(--text)' : '#ffb86b') + '">' +
-            ['','A','B','C','D'].map(g => '<option value="' + g + '" ' + (curGrade === g ? 'selected' : '') + (g ? '' : ' style="color:#ffb86b"') + '>' + (g || '未定级') + '</option>').join('') + '</select>' +
-          '<select data-proj="' + i + '" data-field="mode" style="height:28px;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text)">' +
+          '<select class="psel' + (curGrade ? '' : ' grade-empty') + '" data-proj="' + i + '" data-field="grade">' +
+            ['','A','B','C','D'].map(g => '<option value="' + g + '" ' + (curGrade === g ? 'selected' : '') + '>' + (g || '未定级') + '</option>').join('') + '</select>' +
+          '<select class="psel" data-proj="' + i + '" data-field="mode">' +
             ['按时长','按集'].map(m => '<option value="' + m + '" ' + (curMode === m ? 'selected' : '') + '>' + m + '</option>').join('') + '</select>' +
         '</div>';
       }).join('') + '</div>',
@@ -988,7 +1349,7 @@
 
   function openImport() {
     const modal = openModal('导入记录', '<div class="hintbox">选择或拖入 WAV / MP4 等音频、视频文件或整个文件夹，自动识别项目与集号；确认前每一条都可以改。时长按文件元数据读取，不覆盖已有同集记录。</div>' +
-      '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn" id="pickAudio">选择文件</button><button class="btn" id="pickFolder">选择文件夹</button><span id="pickInfo" style="font-size:12px;color:#8f99a4">未选择文件</span></div>' +
+      '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn" id="pickAudio">选择文件</button><button class="btn" id="pickFolder">选择文件夹</button><span id="pickInfo" style="font-size:12px;color:var(--sub)">未选择文件</span></div>' +
       '<div id="importList" style="display:grid;gap:6px;max-height:44vh;overflow:auto"></div>',
       '<button class="btn" data-close>取消</button><button class="btn primary" id="doImport" disabled>确认导入</button>');
     const picked = [];
@@ -1005,7 +1366,7 @@
     const loadPicked = async fileList => {
       picked.length = 0;
       const list = modal.querySelector('#importList');
-      list.innerHTML = '<div style="font-size:12px;color:#8f99a4">正在读取文件…</div>';
+      list.innerHTML = '<div style="font-size:12px;color:var(--sub)">正在读取文件…</div>';
       const files = mediaFileList(fileList);
       if (!files.length) { renderImportRows(modal, picked); toast('没有可导入的音频或视频文件'); return; }
       for (const file of files) {
@@ -1028,7 +1389,7 @@
     const rows = [];
     for (const file of media) rows.push(guessRow(file, await probeDuration(file)));
     fillBatchProject(rows);
-    const modal = openModal('导入记录 · 待确认', '<div id="pickInfo" style="font-size:12px;color:#8f99a4;margin-bottom:6px">未选择文件</div><div id="importList" style="display:grid;gap:6px;max-height:52vh;overflow:auto"></div>',
+    const modal = openModal('导入记录 · 待确认', '<div id="pickInfo" style="font-size:12px;color:var(--sub);margin-bottom:6px">未选择文件</div><div id="importList" style="display:grid;gap:6px;max-height:52vh;overflow:auto"></div>',
       '<button class="btn" data-close>取消</button><button class="btn primary" id="doImport">确认导入</button>');
     renderImportRows(modal, rows);
     modal.querySelector('#doImport').onclick = () => confirmImport(modal, rows);
@@ -1412,6 +1773,7 @@
         const key = cell.dataset.date;
         state.month = key.slice(0, 7);
         state.filters.date = key;
+        state.calSelected = key;
         $('#monthInput').value = state.month;
         closeModal();
         refresh();
@@ -1455,9 +1817,9 @@
   }
 
   function bindTop() {
-    $('#monthInput').addEventListener('change', e => { if (e.target.value) { state.month = e.target.value; state.filters.date = ''; refresh(); } });
+    $('#monthInput').addEventListener('change', e => { if (e.target.value) { state.month = e.target.value; state.filters.date = ''; state.calSelected = ''; refresh(); } });
     $('#calPrev').onclick = () => shiftMonth(-1);
-    $('#calToday').onclick = () => { state.month = monthOf(new Date()); state.filters.date = ''; $('#monthInput').value = state.month; refresh(); };
+    $('#calToday').onclick = () => { state.month = monthOf(new Date()); state.filters.date = ''; state.calSelected = ''; $('#monthInput').value = state.month; refresh(); };
     $('#calClear').onclick = () => { state.filters.date = ''; refresh(); };
     $('#calToggle').onclick = () => { state.ui.calCollapsed = !calCollapsed(); saveUi(); refresh(); };
     $('#calYear').onclick = openYearHeatmap;
@@ -1474,9 +1836,16 @@
     });
     $$('[data-nav]').forEach(btn => btn.onclick = () => {
       const nav = btn.dataset.nav;
-      $$('[data-nav]').forEach(b => b.classList.toggle('on', b === btn));
-      if (nav === 'records') { window.scrollTo({top:0}); refresh(); }
-      else if (nav === 'prices') openPrices();
+      if (nav === 'records' || nav === 'calendar') {
+        if (nav === 'calendar' && state.filters.date) {
+          state.calSelected = state.filters.date;
+          state.filters.date = '';
+        }
+        setView(nav);
+        refresh();
+        return;
+      }
+      if (nav === 'prices') openPrices();
       else if (nav === 'bulk') openBulk();
       else if (nav === 'backup') openBackup();
       else if (nav === 'dupes') toast('⚠ 重复入库检查尚未开发（下一阶段接入）');
@@ -1491,6 +1860,8 @@
     const [y, m] = state.month.split('-').map(Number);
     const d = new Date(y, m - 1 + delta, 1);
     state.month = monthOf(d);
+    state.filters.date = '';
+    state.calSelected = '';
     $('#monthInput').value = state.month;
     refresh();
   }
@@ -1581,6 +1952,7 @@
       $('#monthInput').value = state.month;
       applyTheme();
       bindTop();
+      setView('records');
       bindFilters();
       try {
         const savedUndo = localStorage.getItem(UNDO_KEY);

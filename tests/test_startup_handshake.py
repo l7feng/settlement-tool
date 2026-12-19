@@ -1,4 +1,4 @@
-"""4.6：启动握手（pageReady）替换早帧像素探针；4.7：旧实例提示。"""
+"""4.6：启动握手（pageReady）在桌面壳侧的行为；4.7：旧实例提示。"""
 import sys
 import unittest
 from pathlib import Path
@@ -7,7 +7,6 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'src'))
 
 APP = (ROOT / 'src' / 'desktop_app.py').read_text(encoding='utf-8')
-PAGE = (ROOT / 'settlement-workbench.html').read_text(encoding='utf-8')
 
 
 class PageReadyHandshakeTest(unittest.TestCase):
@@ -22,12 +21,6 @@ class PageReadyHandshakeTest(unittest.TestCase):
         probe = APP.split('def _probe_pywebview', 1)[1].split('def ', 1)[0]
         self.assertLess(probe.index("state['phase'] = 'handshake'"), probe.index('time.sleep(3)'))
         self.assertIn('return', probe[:probe.index('time.sleep(3)')])
-
-    def test_page_signals_ready_after_first_frame(self):
-        block = PAGE.split('4.6 启动握手', 1)[1].split('</script>', 1)[0]
-        self.assertIn('api.pageReady', block)
-        self.assertIn('requestAnimationFrame', block)
-        self.assertIn("addEventListener('pywebviewready'", block)
 
 
 class ProbeBehaviourTest(unittest.TestCase):

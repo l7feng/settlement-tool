@@ -5,6 +5,9 @@ __pycache__/
 dist/
 .venv/
 
+# Node 依赖目录：playwright 等仅用于 UI 测试，由 package.json 重建，不进版本库
+node_modules/
+
 # 截图与旧版归档：本地留档，不入库（2026-11-09，项目 91 阶段二）
 _shots/
 _旧版归档/
